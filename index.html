@@ -120,7 +120,7 @@ nav button.mgr{display:none}.isM nav button.mgr{display:flex}
 
 <script>
 // Paste your Apps Script web app URL (ends in /exec) between the quotes.
-const WEB_APP_URL="PASTE_YOUR_WEB_APP_URL_HERE";
+const WEB_APP_URL="https://script.google.com/macros/s/AKfycbyxiaqGxWAS_PXr_SYU-a88iW55yrlGZmIIg7IUAhA9xagYRdaQ6PGV9ux_JpJsbQJ3/exec";
 const $=id=>document.getElementById(id),iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),money=n=>"GHS "+Number(n).toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});
 let PACKAGES=[],bookings=[],status="Paid",editing=null,token="",busy=false;
 const todayISO=iso(new Date());
