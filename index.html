@@ -4,81 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lnkz Studios</title>
+<meta name="theme-color" content="#1d1808">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lnkz">
 <style>
-:root{--gold:#b8892a;--gold2:#e2bb5a;--ink:#1d1808;--mut:#7d7254;--line:#e6dec8;--dark:#17130a}
+:root{--gold:#b8892a;--ink:#1a1608;--mut:#554c33;--line:#cdbf95;--dark:#1d1808;--bg:#ebe3cf}
 *{box-sizing:border-box}
-body{margin:0;display:flex;min-height:100vh;color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(135deg,#fbf0cb,#eaf5f0 55%,#efe5f3)}
-aside{width:250px;flex:none;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:20px 14px;color:#f4ecd4;background:linear-gradient(180deg,#2c2311,#14110a)}
-.brand{display:flex;align-items:center;gap:12px;padding:0 6px 18px;border-bottom:1px solid #ffffff22}
-.mark{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 17px Georgia,serif;color:var(--dark);background:linear-gradient(135deg,var(--gold2),var(--gold))}
-.brand b{display:block;font-size:15px}.brand small{opacity:.65}
-nav{margin-top:18px;display:grid;gap:6px}
-nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;color:#e9dfc2}
-nav button:hover{background:#ffffff14}nav button.on{background:#ffffff26;color:#fff;font-weight:600}
-nav button:focus-visible,.seg button:focus-visible,.go:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
-.who{margin-top:auto;display:flex;align-items:center;gap:10px;padding:14px 6px}
-.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--dark);background:var(--gold2)}
-.out{all:unset;cursor:pointer;text-align:center;padding:11px;border-radius:12px;background:#ffffff1c}
-main{flex:1;padding:34px 36px;max-width:1100px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-h1{margin:0;font:700 32px Georgia,"Times New Roman",serif}
-.sub{margin:6px 0 22px;color:var(--mut)}
-.pill{padding:8px 16px;border-radius:99px;background:#ffffffb0;font-size:12.5px;white-space:nowrap}
-.card{background:#ffffffb8;backdrop-filter:blur(10px);border:1px solid #fff;border-radius:22px;padding:26px 28px}
-.sec{margin:6px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);font:700 13px Georgia,serif;color:#6b4f12}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-bottom:22px}
-label{display:grid;gap:6px;font-size:12.5px;color:var(--mut)}label i{color:#c0392b;font-style:normal}
-input,select,textarea{font:inherit;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-color:var(--gold)}
-.span{grid-column:1/-1}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.seg button{cursor:pointer;padding:13px;border-radius:12px;border:1px solid var(--line);background:#ffffffd9;font:inherit}
-.seg button.on[data-s=Paid]{background:#1c8a4e;color:#fff;border-color:#1c8a4e}
-.seg button.on[data-s=Partial]{background:#c98a14;color:#fff;border-color:#c98a14}
-.seg button.on[data-s=Pending]{background:#b4392d;color:#fff;border-color:#b4392d}
-.go{all:unset;cursor:pointer;display:block;text-align:center;margin-top:22px;padding:14px;border-radius:12px;font-weight:700;color:var(--dark);background:linear-gradient(135deg,var(--gold2),var(--gold))}
-.view{display:none}.view.on{display:block}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}
-th{font-size:12.5px;color:var(--mut);font-weight:600}td.r,th.r{text-align:right}
-.tag{padding:3px 10px;border-radius:99px;font-size:12px;color:#fff}
-.Paid{background:#1c8a4e}.Partial{background:#c98a14}.Pending{background:#b4392d}
-.lnk{all:unset;cursor:pointer;color:#8a6410;font-weight:600}
-.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
-.sum div{padding:14px 16px;border-radius:16px;background:#ffffffb0}.sum b{display:block;font:700 22px Georgia,serif}.sum span{color:var(--mut);font-size:12.5px}
-.empty{padding:28px;text-align:center;color:var(--mut)}
-#toast{position:fixed;bottom:22px;right:22px;padding:13px 18px;border-radius:12px;background:var(--dark);color:#fff;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
-#toast.on{opacity:1;transform:none}
-@media(max-width:820px){body{display:block}aside{position:static;width:auto;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.brand{border:0;padding:0}nav{margin:0 0 0 auto;grid-auto-flow:column}.who,.out{display:none}main{padding:20px 16px}.grid,.sum{grid-template-columns:1fr}.top{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){#toast{transition:none}}
-#login{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(135deg,#fbf0cb,#eaf5f0 55%,#efe5f3)}#login .card{width:min(380px,90vw)}.err{min-height:20px;color:#b4392d;font-size:13px}.go:disabled{opacity:.6;cursor:wait}
-.modal{position:fixed;inset:0;z-index:4;display:none;place-items:center;background:#1d180866}.modal.on{display:grid}.modal .card{width:min(400px,90vw);text-align:center}.wa{display:block;margin-top:18px;padding:14px;border-radius:12px;font-weight:700;color:#fff;background:#1c8a4e;text-decoration:none}
+body{margin:0;display:flex;min-height:100vh;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg)}
+aside{width:270px;flex:none;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 16px;color:#f6efd8;background:var(--dark)}
+.brand{display:flex;align-items:center;gap:12px;padding:0 6px 20px;border-bottom:1px solid #ffffff33}
+.mark{width:48px;height:48px;border-radius:12px;background:#fff;padding:4px;object-fit:contain}
+.brand b{display:block;font-size:18px}.brand small{opacity:.8;font-size:13px}
+nav{margin-top:20px;display:grid;gap:6px}
+nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;color:#f3ebd0;font-weight:600;border-left:4px solid transparent}
+nav button:hover{background:#2f2511}nav button.on{background:#3d3013;color:#fff;border-left-color:#e2bb5a}
 nav button.mgr{display:none}.isM nav button.mgr{display:flex}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav button:focus-visible,.seg button:focus-visible,.go:focus-visible,.out:focus-visible,.inst:focus-visible{outline:3px solid #e2bb5a;outline-offset:2px}
+.who{margin-top:auto;display:flex;align-items:center;gap:10px;padding:14px 6px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--dark);background:#e2bb5a}
+.out,.inst{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border-radius:12px;background:#3d3013;font-weight:600;margin-bottom:8px}
+main{flex:1;padding:36px 40px;max-width:1260px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{margin:0;font:700 36px Georgia,"Times New Roman",serif}
+.sub{margin:6px 0 24px;color:var(--mut);font-size:16px}
+.pill{padding:9px 18px;border-radius:99px;background:#fff;border:2px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap}
+.card{background:#fff;border:2px solid var(--line);border-top:6px solid var(--gold);border-radius:18px;padding:34px 38px;box-shadow:0 4px 0 #d3c58f}
+.sec{margin:6px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line);font:700 18px Georgia,serif;color:#6b4d0e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;margin-bottom:28px}
+label{display:grid;gap:7px;font-size:14.5px;font-weight:600;color:#3d3520}label i{color:#c0392b;font-style:normal}
+input,select,textarea{font:inherit;font-size:16px;padding:14px 15px;border:2px solid var(--line);border-radius:12px;background:#fffdf6;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid #e2bb5a55;border-color:var(--gold)}
+input[readonly]{background:#f3ecd6;font-weight:700}
+.span{grid-column:1/-1}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.seg button{cursor:pointer;padding:15px;border-radius:12px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700}
+.seg button.on[data-s=Paid]{background:#1c8a4e;color:#fff;border-color:#1c8a4e}
+.seg button.on[data-s=Partial]{background:#b97a0a;color:#fff;border-color:#b97a0a}
+.seg button.on[data-s=Pending]{background:#b4392d;color:#fff;border-color:#b4392d}
+.go{all:unset;cursor:pointer;display:block;text-align:center;margin-top:26px;padding:16px;border-radius:12px;font-weight:700;font-size:17px;color:var(--dark);background:#d9a92f;border:2px solid #9c741a}
+.go:hover{background:#e3b844}.go:disabled{opacity:.6;cursor:wait}
+.view{display:none}.view.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:15.5px}th,td{text-align:left;padding:14px 10px;border-bottom:2px solid #e8dfc2}
+th{font-size:14px;color:var(--mut);font-weight:700;background:#f6f0dd}td.r,th.r{text-align:right}
+.tag{padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700;color:#fff}
+.Paid{background:#1c8a4e}.Partial{background:#b97a0a}.Pending{background:#b4392d}
+.lnk{all:unset;cursor:pointer;color:#7a5608;font-weight:700;text-decoration:underline}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+.sum div{padding:20px 22px;border-radius:16px;border:2px solid #0000001f;background:#fff3cf}
+.sum div:nth-child(2){background:#d9f1e0}.sum div:nth-child(3){background:#d8e8f8}.sum div:nth-child(4){background:#fbdcd5}.sum div:nth-child(5){background:#e8ddf6}.sum div:nth-child(6){background:#fde7bd}
+.sum b{display:block;font:700 26px Georgia,serif}.sum span{color:#3d3520;font-size:14px;font-weight:600}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+#toast{position:fixed;bottom:22px;right:22px;padding:15px 20px;border-radius:12px;background:var(--dark);color:#fff;font-weight:600;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:none}
+#login{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:var(--bg)}#login .card{width:min(420px,92vw);text-align:center}#login label{text-align:left}
+.err{min-height:22px;color:#b4392d;font-size:14px;font-weight:600}
+.modal{position:fixed;inset:0;z-index:4;display:none;place-items:center;background:#1d180877;overflow:auto;padding:14px}.modal.on{display:grid}.modal .card{width:min(460px,94vw);text-align:center}
+.wa{display:block;margin-top:16px;padding:15px;border-radius:12px;font-weight:700;color:#fff;background:#157a43;border:2px solid #0e5a31;text-decoration:none}
+.topr{display:flex;align-items:center;gap:10px}.mout{display:none}.card{overflow-x:auto}.Void{background:#6b6b6b}
+@media(max-width:1100px){aside{width:220px}main{padding:28px 24px}.sum{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){
+ body{display:block;padding-bottom:84px}
+ aside{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;height:auto;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:3;border-top:3px solid var(--gold)}
+ .brand,.who,.out,.inst{display:none}
+ nav{margin:0;display:flex;width:100%;gap:2px}
+ nav button{flex:1;flex-direction:column;gap:3px;padding:8px 2px;font-size:11px;text-align:center;border-left:0;border-radius:10px;justify-content:center;align-items:center}
+ nav button.mgr{display:none}.isM nav button.mgr{display:flex}
+ nav button span{display:block}nav button.on{border-bottom:3px solid #e2bb5a}
+ main{padding:18px 14px}h1{font-size:28px}.top{flex-direction:row;align-items:center}.pill{font-size:12.5px;padding:7px 12px}
+ .mout{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+ .grid,.sum{grid-template-columns:1fr}.card{padding:22px 16px}table{min-width:520px}#toast{bottom:96px;left:14px;right:14px}
+}
+@media(max-width:380px){nav button{font-size:10px}.seg{gap:8px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
 <body>
-<div id="login"><div class="card"><h1 style="font-size:26px">Lnkz Studios</h1><p class="sub">Staff login</p><div class="grid" style="grid-template-columns:1fr"><label>Username<input id="lu" autocomplete="username"></label><label>PIN<input id="lp" type="password" inputmode="numeric" autocomplete="current-password"></label></div><div class="err" id="err" role="alert"></div><button class="go" id="lgo">Log in</button></div></div>
+<div id="login"><div class="card"><img src="logo.png" alt="" style="width:84px;height:84px;margin-bottom:6px"><h1 style="font-size:28px">Lnkz Studios</h1><p class="sub">Staff login</p><div class="grid" style="grid-template-columns:1fr"><label>Username<input id="lu" autocomplete="username"></label><label>PIN<input id="lp" type="password" inputmode="numeric" autocomplete="current-password"></label></div><div class="err" id="err" role="alert"></div><button class="go" id="lgo">Log in</button></div></div>
 <aside>
-  <div class="brand"><div class="mark">L</div><div><b>Lnkz Studios</b><small class="role">Staff</small></div></div>
+  <div class="brand"><img class="mark" src="logo.png" alt="Lnkz Studios"><div><b>Lnkz Studios</b><small class="role">Staff</small></div></div>
   <nav>
-    <button data-v="over" class="mgr">▦ Overview</button>
-    <button data-v="exp" class="mgr">＄ Expenses</button>
-    <button data-v="staff" class="mgr">☺ Staff</button>
-    <button data-v="new" class="on">＋ New booking</button>
-    <button data-v="edit">✎ Edit booking</button>
-    <button data-v="daily">☰ Daily bookings</button>
+    <button data-v="over" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Overview</span></button>
+    <button data-v="exp" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span>Expenses</span></button>
+    <button data-v="pkg" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><path d="M7 7h.01"/></svg><span>Packages</span></button>
+    <button data-v="staff" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Staff</span></button>
+    <button data-v="new" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg><span>New booking</span></button>
+    <button data-v="edit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit booking</span></button>
+    <button data-v="daily"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Daily bookings</span></button>
   </nav>
   <div class="who"><div class="av" id="av">?</div><div><b id="who">Staff</b><br><small class="role">Staff</small></div></div>
-  <button class="out">Log out</button>
+  <button class="inst" id="inst" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Install app</button>
+  <button class="out"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Log out</button>
 </aside>
 
 <main>
   <div class="top">
     <div><h1 id="title">New booking</h1><p class="sub" id="sub">Record a client who has just booked.</p></div>
-    <div class="pill" id="today"></div>
+    <div class="topr"><div class="pill" id="today"></div><button class="mout" aria-label="Log out"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
   </div>
 
   <section class="view" id="v-over"><div class="sum" id="ovSum"></div><div class="card"><div class="sec">Bookings this month, by staff</div><div id="ovStaff"></div></div></section>
   <section class="view" id="v-exp"><div class="card" style="margin-bottom:18px"><div class="sec">Add an expense</div><div class="grid"><label>Date<input id="xd" type="date"></label><label>Category<select id="xc"></select></label><label>Description<input id="xe" placeholder="e.g. Memory cards"></label><label>Amount (GHS) <i>*</i><input id="xa" type="number" min="0" step="0.01"></label><label>Paid by<select id="xp"></select></label></div><button class="go" id="xs">Add expense</button></div><div class="card" id="xl"></div></section>
+  <section class="view" id="v-pkg"><div class="card" style="margin-bottom:22px"><div class="sec" id="pkTitle">Add a package</div><div class="grid"><label>Package name <i>*</i><input id="pn" placeholder="e.g. Graduation shoot"></label><label>Price (GHS) <i>*</i><input id="pp" type="number" min="0" step="0.01"></label><label>Priced per photo?<select id="pq"><option value="No">No, fixed price</option><option value="Yes">Yes, price x number of photos</option></select></label></div><button class="go" id="ps">Save package</button><p style="text-align:center;margin:12px 0 0"><button class="lnk" id="pc" style="display:none">Cancel editing</button></p></div><div class="card" id="pl"></div></section>
   <section class="view" id="v-staff"><div class="card" style="margin-bottom:18px"><div class="sec">Create a staff account</div><div class="grid"><label>Full name<input id="sn"></label><label>Username<input id="su" autocapitalize="none"></label><label>PIN (4 to 6 digits)<input id="sp" type="password" inputmode="numeric"></label><label>Role<select id="sr"><option>Staff</option><option>Manager</option></select></label></div><button class="go" id="ss">Create account</button></div><div class="card" id="sl"></div></section>
 
   <section class="view on card" id="v-new">
@@ -115,12 +145,12 @@ nav button.mgr{display:none}.isM nav button.mgr{display:flex}
     <div class="card" id="dailyList"></div>
   </section>
 </main>
-<div class="modal" id="rcpt"><div class="card"><h1 style="font-size:24px">Receipt</h1><p class="sub" id="rtitle"></p><div id="rbody"></div><p style="margin:16px 0 0"><button class="lnk" id="rclose">Close</button></p></div></div>
+<div class="modal" id="rcpt"><div class="card"><h1 style="font-size:24px">Receipt</h1><p class="sub" id="rtitle"></p><div id="rbody"></div><p style="margin:18px 0 0"><button class="lnk" id="rclose">Close</button></p></div></div>
 <div id="toast" role="status"></div>
 
 <script>
 // Paste your Apps Script web app URL (ends in /exec) between the quotes.
-const WEB_APP_URL="https://script.google.com/macros/s/AKfycbyxiaqGxWAS_PXr_SYU-a88iW55yrlGZmIIg7IUAhA9xagYRdaQ6PGV9ux_JpJsbQJ3/exec";
+const WEB_APP_URL="PASTE_YOUR_WEB_APP_URL_HERE";
 const $=id=>document.getElementById(id),iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),money=n=>"GHS "+Number(n).toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});
 let PACKAGES=[],bookings=[],status="Paid",editing=null,token="",busy=false;
 const todayISO=iso(new Date());
@@ -141,17 +171,17 @@ async function login(){const b=$("lgo");b.disabled=true;$("err").textContent="";
  }catch(e){if(e.message!=="auth")$("err").textContent=e.message==="Failed to fetch"?"Can't reach the server. Check your internet and the web app URL.":e.message;}
  b.disabled=false;}
 $("lgo").onclick=login;$("lp").onkeydown=e=>{if(e.key==="Enter")login();};
-document.querySelector(".out").onclick=()=>logout();
+document.querySelector(".out").onclick=()=>logout();document.querySelector(".mout").onclick=()=>logout();
 
 $("today").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 $("date").value=todayISO;
 function buildPkgs(){$("pkg").innerHTML=PACKAGES.map((p,i)=>`<option value="${i}">${p.name} (${money(p.price)}${p.per?" per photo":""})</option>`).join("")+'<option value="custom">Other (type my own)</option>';calc();}
 
-const titles={over:["Overview","How the business is doing right now."],exp:["Expenses","Record what the business spends."],staff:["Staff","Create accounts and see who is on the team."],new:["New booking","Record a client who has just booked."],edit:["Edit booking","Find a booking and update its details or payment."],daily:["Daily bookings","Everything booked today and what has been paid."]};
+const titles={pkg:["Packages","Set what each package is called and what it costs."],over:["Overview","How the business is doing right now."],exp:["Expenses","Record what the business spends."],staff:["Staff","Create accounts and see who is on the team."],new:["New booking","Record a client who has just booked."],edit:["Edit booking","Find a booking and update its details or payment."],daily:["Daily bookings","Everything booked today and what has been paid."]};
 function show(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
  $("title").textContent=v==="new"&&editing!==null?"Edit booking":titles[v][0];$("sub").textContent=titles[v][1];
- if(v==="edit")renderEdit();if(v==="daily")renderDaily();if(v==="over")loadOver();if(v==="exp")loadExp();if(v==="staff")loadStaff();}
+ if(v==="edit")renderEdit();if(v==="daily")renderDaily();if(v==="over")loadOver();if(v==="exp")loadExp();if(v==="staff")loadStaff();if(v==="pkg")loadPkg();}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.v!=="new")editing=null;else if(editing!==null){editing=null;reset();}$("save").textContent="Save booking";show(b.dataset.v)});
 
 function calc(){const custom=$("pkg").value==="custom",p=custom?{per:false}:PACKAGES[$("pkg").value];
@@ -201,18 +231,58 @@ $("ss").onclick=async()=>{if(busy)return;busy=true;$("ss").disabled=true;
  try{await call("createStaff",{payload:{name:$("sn").value.trim(),username:$("su").value.trim(),pin:$("sp").value.trim(),role:$("sr").value}});toast("Account created");["sn","su","sp"].forEach(i=>$(i).value="");loadStaff();}catch(e){fail(e)}
  busy=false;$("ss").disabled=false;};
 async function resetPin(u){const pin=prompt("New PIN for "+u+" (4 to 6 digits)");if(!pin)return;try{await call("resetPin",{payload:{username:u,pin:pin.trim()}});toast("PIN changed");}catch(e){fail(e)}}
-let lastReceipt="";
-async function openReceipt(no){lastReceipt=no;const b=bookings.find(x=>x.no===no);
- $("rcpt").classList.add("on");$("rtitle").textContent=(b?b.name+" · ":"")+no;$("rbody").innerHTML='<p class="sub">Preparing the receipt...</p>';
- try{const r=await call("receipt",{no});
-  $("rbody").innerHTML=`<p class="sub">Receipt ready.</p><a class="wa" href="${r.waUrl}" target="_blank" rel="noopener">Send receipt on WhatsApp</a><p style="margin:12px 0 0"><a class="lnk" href="${r.pdfUrl}" target="_blank" rel="noopener">Open PDF</a></p>`;
- }catch(e){if(e.message!=="auth")$("rbody").innerHTML=`<p class="err">Couldn't make the receipt: ${e.message}</p><button class="lnk" onclick="openReceipt(lastReceipt)">Try again</button>`;else $("rcpt").classList.remove("on");}}
+async function voidBk(no){const b=bookings.find(x=>x.no===no);if(!b)return;
+ const reason=prompt("Why is "+no+" ("+b.name+") being voided? This cannot be undone.");if(!reason||!reason.trim())return;
+ const refund=b.paid>0?confirm("Did you refund the "+money(b.paid)+" this client paid?\nOK = record the refund (income goes down).\nCancel = keep the money as income."):false;
+ try{await call("void",{payload:{no,reason:reason.trim(),refund}});bookings=await call("bookings");toast(no+" voided");renderEdit();}catch(e){fail(e)}}
+let pkRow=null;
+function pkReset(){pkRow=null;$("pn").value="";$("pp").value="";$("pq").value="No";$("pkTitle").textContent="Add a package";$("pc").style.display="none";}
+async function loadPkg(){try{PACKAGES=await call("packages");buildPkgs();
+ $("pl").innerHTML=PACKAGES.length?`<table><tr><th>Package</th><th class="r">Price</th><th>Pricing</th><th></th></tr>${PACKAGES.map((p,i)=>`<tr><td>${p.name}</td><td class="r">${money(p.price)}</td><td>${p.per?"Per photo":"Fixed"}</td><td class="r"><button class="lnk" onclick="editPkg(${i})">Edit</button> · <button class="lnk" onclick="delPkg(${i})">Remove</button></td></tr>`).join("")}</table>`:'<div class="empty">No packages yet. Add one above.</div>';}catch(e){fail(e)}}
+function editPkg(i){const p=PACKAGES[i];pkRow=p.row;$("pn").value=p.name;$("pp").value=p.price;$("pq").value=p.per?"Yes":"No";$("pkTitle").textContent="Edit package";$("pc").style.display="inline";window.scrollTo({top:0,behavior:"smooth"});}
+$("pc").onclick=pkReset;
+$("ps").onclick=async()=>{if(busy)return;busy=true;$("ps").disabled=true;
+ try{await call("savePackage",{payload:{row:pkRow,name:$("pn").value.trim(),price:+$("pp").value,per:$("pq").value==="Yes"}});toast("Package saved");pkReset();loadPkg();}catch(e){fail(e)}
+ busy=false;$("ps").disabled=false;};
+async function delPkg(i){const p=PACKAGES[i];if(!confirm("Remove "+p.name+"? Past bookings keep their package name."))return;
+ try{await call("deletePackage",{payload:{row:p.row}});toast("Package removed");loadPkg();}catch(e){fail(e)}}
+const rrow=(x,l,v,y,W)=>{x.textAlign="left";x.font="500 22px system-ui,sans-serif";x.fillStyle="#6b6246";x.fillText(l,60,y);x.textAlign="right";x.font="700 24px system-ui,sans-serif";x.fillStyle="#1a1608";x.fillText(v,W-60,y);};
+const dash=(x,y,W)=>{x.setLineDash([8,8]);x.strokeStyle="#cdbf95";x.lineWidth=2;x.beginPath();x.moveTo(60,y);x.lineTo(W-60,y);x.stroke();x.setLineDash([]);};
+async function makeReceipt(b){
+ const logo=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src="logo.png";}),W=800,c=document.createElement("canvas");c.width=W;c.height=1120;const x=c.getContext("2d");
+ x.fillStyle="#fff";x.fillRect(0,0,W,1120);x.fillStyle="#1d1808";x.fillRect(0,0,W,210);
+ x.fillStyle="#fff";x.beginPath();x.roundRect(W/2-52,22,104,104,22);x.fill();x.drawImage(logo,W/2-46,28,92,92);
+ x.textAlign="center";x.fillStyle="#fff";x.font="700 34px Georgia,serif";x.fillText("LNKZ STUDIOS",W/2,170);x.fillStyle="#e2bb5a";x.font="600 20px system-ui,sans-serif";x.fillText("Payment Receipt",W/2,198);
+ const d=new Date(b.date+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});let y=280;
+ [["Receipt No.",b.no],["Date",d],["Client",b.name],["Phone",b.phone],["Payment method",b.method]].forEach(q=>{rrow(x,q[0],q[1],y,W);y+=54;});
+ y+=6;dash(x,y,W);y+=48;x.fillStyle="#6b6246";x.font="700 18px system-ui,sans-serif";x.textAlign="left";x.fillText("PACKAGE",60,y);x.textAlign="center";x.fillText("QTY",560,y);x.textAlign="right";x.fillText("AMOUNT",W-60,y);
+ y+=48;x.fillStyle="#1a1608";x.font="600 23px system-ui,sans-serif";x.textAlign="left";let t=b.pkg;while(x.measureText(t).width>400&&t.length>3)t=t.slice(0,-2);if(t!==b.pkg)t+="...";x.fillText(t,60,y);
+ x.textAlign="center";x.fillText(String(b.qty),560,y);x.textAlign="right";x.fillText(money(b.amount),W-60,y);
+ y+=40;dash(x,y,W);y+=56;rrow(x,"Total",money(b.amount),y,W);y+=54;rrow(x,"Amount paid",money(b.paid),y,W);y+=54;
+ const bal=b.amount-b.paid;rrow(x,"Balance due",money(bal),y,W);if(bal>0){x.fillStyle="#b4392d";x.font="700 24px system-ui,sans-serif";x.textAlign="right";x.fillText(money(bal),W-60,y);}
+ y+=70;const col={Paid:"#1c8a4e",Partial:"#b97a0a",Pending:"#b4392d"}[b.status]||"#555";x.fillStyle=col;x.beginPath();x.roundRect(W/2-100,y-34,200,56,28);x.fill();
+ x.fillStyle="#fff";x.textAlign="center";x.font="700 24px system-ui,sans-serif";x.fillText(b.status.toUpperCase(),W/2,y+4);
+ y+=100;x.fillStyle="#1a1608";x.font="italic 22px Georgia,serif";x.fillText("Thank you for choosing Lnkz Studios.",W/2,y);
+ y+=44;x.fillStyle="#6b6246";x.font="500 20px system-ui,sans-serif";x.fillText("Phone: 0542193229   |   WhatsApp: 0203710612",W/2,y);
+ return c;}
+async function openReceipt(no){const b=bookings.find(z=>z.no===no);if(!b)return;
+ $("rcpt").classList.add("on");$("rtitle").textContent=b.name+" · "+no;$("rbody").innerHTML='<p class="sub">Preparing the receipt...</p>';
+ try{const c=await makeReceipt(b),blob=await new Promise(ok=>c.toBlob(ok,"image/png")),file=new File([blob],"Receipt-"+no+".png",{type:"image/png"}),url=URL.createObjectURL(blob);
+  let ph=b.phone.replace(/\D/g,"");if(ph[0]==="0")ph="233"+ph.slice(1);
+  const msg=`Hi ${b.name}, here is your Lnkz Studios receipt (${no}).\nTotal ${money(b.amount)} | Paid ${money(b.paid)} | Balance ${money(b.amount-b.paid)}.\nThank you for choosing Lnkz Studios!`;
+  $("rbody").innerHTML=`<img src="${url}" alt="Receipt" style="width:100%;border-radius:12px;border:2px solid var(--line)"><button class="wa" id="rwa" style="width:100%;font:inherit;font-weight:700;cursor:pointer">Send on WhatsApp</button><p style="margin:14px 0 0"><a class="lnk" href="${url}" download="Receipt-${no}.png">Download image</a></p>`;
+  $("rwa").onclick=async()=>{if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:msg});}catch(e){}}
+   else{window.open("https://wa.me/"+ph+"?text="+encodeURIComponent(msg+"\n(Receipt image attached separately.)"),"_blank");}};
+ }catch(e){$("rbody").innerHTML='<p class="err">Could not make the receipt. Try again.</p>';}}
 $("rclose").onclick=()=>$("rcpt").classList.remove("on");
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+let deferred=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("inst").style.display="flex";});
+$("inst").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("inst").style.display="none";};
 function renderEdit(){const q=$("q").value.toLowerCase();
  const rows=bookings.map((b,i)=>({b,i})).filter(({b})=>(b.name+b.no).toLowerCase().includes(q)).reverse();
- $("editList").innerHTML=rows.length?`<table><tr><th>Receipt</th><th>Client</th><th>Package</th><th>Booked by</th><th class="r">Balance</th><th></th></tr>${rows.map(({b,i})=>`<tr><td>${b.no}</td><td>${b.name}</td><td>${b.pkg}</td><td>${b.by||""}</td><td class="r">${money(b.amount-b.paid)}</td><td class="r"><button class="lnk" onclick="load(${i})">Edit</button> · <button class="lnk" onclick="openReceipt('${b.no}')">Receipt</button></td></tr>`).join("")}</table>`:`<div class="empty">No booking matches that search. Try a different name or receipt number.</div>`;}
+ $("editList").innerHTML=rows.length?`<table><tr><th>Receipt</th><th>Client</th><th>Package</th><th>Booked by</th><th class="r">Balance</th><th></th></tr>${rows.map(({b,i})=>`<tr><td>${b.no}</td><td>${b.name}</td><td>${b.pkg}</td><td>${b.by||""}</td><td class="r">${b.status==="Void"?"-":money(b.amount-b.paid)}</td><td class="r">${b.status==="Void"?"Voided":`<button class="lnk" onclick="load(${i})">Edit</button> · <button class="lnk" onclick="openReceipt('${b.no}')">Receipt</button>${document.body.classList.contains("isM")?` · <button class="lnk" onclick="voidBk('${b.no}')">Void</button>`:""}`}</td></tr>`).join("")}</table>`:`<div class="empty">No booking matches that search. Try a different name or receipt number.</div>`;}
 $("q").oninput=renderEdit;
-window.load=i=>{const b=bookings[i];editing=i;show("new");$("title").textContent="Edit booking";$("sub").textContent=b.no+" · "+b.name;
+window.load=i=>{const b=bookings[i];if(b.status==="Void")return toast("This booking is voided.");editing=i;show("new");$("title").textContent="Edit booking";$("sub").textContent=b.no+" · "+b.name;
  $("name").value=b.name;$("phone").value=b.phone;
  const ix=PACKAGES.findIndex(p=>p.name===b.pkg);$("pkg").value=ix<0?"custom":ix;$("cname").value=ix<0?b.pkg:"";if(ix<0)$("amount").value=b.amount;
  $("qty").value=b.qty;$("date").value=b.date;$("method").value=b.method;$("notes").value=b.notes;$("paid").value=b.paid;status=b.status;
@@ -220,7 +290,7 @@ window.load=i=>{const b=bookings[i];editing=i;show("new");$("title").textContent
 
 function renderDaily(){const t=bookings.filter(b=>b.date===todayISO);
  $("sCount").textContent=t.length;$("sPaid").textContent=money(t.reduce((s,b)=>s+b.paid,0));$("sBal").textContent=money(t.reduce((s,b)=>s+b.amount-b.paid,0));
- $("dailyList").innerHTML=t.length?`<table><tr><th>Receipt</th><th>Client</th><th>Package</th><th class="r">Amount</th><th class="r">Paid</th><th>Status</th><th>Booked by</th><th></th></tr>${t.map(b=>`<tr><td>${b.no}</td><td>${b.name}</td><td>${b.pkg}${PACKAGES.some(p=>p.name===b.pkg&&p.per)?" ×"+b.qty:""}</td><td class="r">${money(b.amount)}</td><td class="r">${money(b.paid)}</td><td><span class="tag ${b.status}">${b.status}</span></td><td>${b.by||""}</td><td class="r"><button class="lnk" onclick="openReceipt('${b.no}')">Receipt</button></td></tr>`).join("")}</table>`:`<div class="empty">No bookings yet today. Add one from New booking.</div>`;}
+ $("dailyList").innerHTML=t.length?`<table><tr><th>Receipt</th><th>Client</th><th>Package</th><th class="r">Amount</th><th class="r">Paid</th><th>Status</th><th>Booked by</th><th></th></tr>${t.map(b=>`<tr><td>${b.no}</td><td>${b.name}</td><td>${b.pkg}${PACKAGES.some(p=>p.name===b.pkg&&p.per)?" ×"+b.qty:""}</td><td class="r">${money(b.amount)}</td><td class="r">${money(b.paid)}</td><td><span class="tag ${b.status}">${b.status}</span></td><td>${b.by||""}</td><td class="r">${b.status==="Void"?"":`<button class="lnk" onclick="openReceipt('${b.no}')">Receipt</button>`}</td></tr>`).join("")}</table>`:`<div class="empty">No bookings yet today. Add one from New booking.</div>`;}
 </script>
 </body>
 </html>
