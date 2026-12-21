@@ -1,4 +1,4 @@
-              <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -37,7 +37,9 @@ h1{margin:0;font:700 34px Georgia,"Times New Roman",serif}
 .sec{margin:6px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);font:700 15px Georgia,serif;color:#6b4f12}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin-bottom:24px}
 label{display:block;font-size:13.5px;font-weight:600;color:#4a4128}label i{color:#c0392b;font-style:normal;margin-left:3px}
-label>input,label>select,label>textarea,label>.seg{margin-top:7px}
+label>input,label>select,label>textarea,label>.seg,label>.pw{margin-top:7px}
+.pw{position:relative}.pw input{padding-right:50px}
+.eye{all:unset;cursor:pointer;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border-radius:10px;color:var(--mut)}.eye:hover{background:#0000000d}.eye:focus-visible{outline:2px solid var(--gold2)}.eye .off{display:none}.eye.on .off{display:block}.eye.on .open{display:none}
 input,select,textarea{font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-color:var(--gold)}
 input[readonly]{background:#f6f1df;font-weight:700}
@@ -83,7 +85,7 @@ th{font-size:13px;color:var(--mut);font-weight:700}td.r,th.r{text-align:right}
 </style>
 </head>
 <body>
-<div id="login"><div class="card"><img src="logo1.png" alt="" style="width:84px;height:84px;margin-bottom:6px"><h1 style="font-size:28px">Lnkz Studios</h1><p class="sub">Staff login</p><div class="grid" style="grid-template-columns:1fr"><label>Username<input id="lu" autocomplete="username"></label><label>PIN<input id="lp" type="password" inputmode="numeric" autocomplete="current-password"></label></div><div class="err" id="err" role="alert"></div><button class="go" id="lgo">Log in</button></div></div>
+<div id="login"><div class="card"><img src="logo1.png" alt="" style="width:84px;height:84px;margin-bottom:6px"><h1 style="font-size:28px">Lnkz Studios</h1><p class="sub">Staff login</p><div class="grid" style="grid-template-columns:1fr"><label>Username<input id="lu" autocomplete="username"></label><label>Password<div class="pw"><input id="lp" type="password" autocomplete="current-password"><button type="button" class="eye" data-for="lp" aria-label="Show password"><svg class="ic open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></label></div><div class="err" id="err" role="alert"></div><button class="go" id="lgo">Log in</button></div></div>
 <aside>
   <div class="brand"><img class="mark" src="logo1.png" alt="Lnkz Studios"><div><b>Lnkz Studios</b><small class="role">Staff</small></div></div>
   <nav>
@@ -109,7 +111,7 @@ th{font-size:13px;color:var(--mut);font-weight:700}td.r,th.r{text-align:right}
   <section class="view" id="v-over"><div class="sum" id="ovSum"></div><div class="card"><div class="sec">Bookings this month, by staff</div><div id="ovStaff"></div></div></section>
   <section class="view" id="v-exp"><div class="card" style="margin-bottom:18px"><div class="sec">Add an expense</div><div class="grid"><label>Date<input id="xd" type="date"></label><label>Category<select id="xc"></select></label><label>Description<input id="xe" placeholder="e.g. Memory cards"></label><label>Amount (GHS) <i>*</i><input id="xa" type="number" min="0" step="0.01"></label><label>Paid by<select id="xp"></select></label></div><button class="go" id="xs">Add expense</button></div><div class="card" id="xl"></div></section>
   <section class="view" id="v-pkg"><div class="card" style="margin-bottom:22px"><div class="sec" id="pkTitle">Add a package</div><div class="grid"><label>Package name <i>*</i><input id="pn" placeholder="e.g. Graduation shoot"></label><label>Price (GHS) <i>*</i><input id="pp" type="number" min="0" step="0.01"></label><label>Priced per photo?<select id="pq"><option value="No">No, fixed price</option><option value="Yes">Yes, price x number of photos</option></select></label></div><button class="go" id="ps">Save package</button><p style="text-align:center;margin:12px 0 0"><button class="lnk" id="pc" style="display:none">Cancel editing</button></p></div><div class="card" id="pl"></div></section>
-  <section class="view" id="v-staff"><div class="card" style="margin-bottom:18px"><div class="sec">Create a staff account</div><div class="grid"><label>Full name<input id="sn"></label><label>Username<input id="su" autocapitalize="none"></label><label>PIN (4 to 6 digits)<input id="sp" type="password" inputmode="numeric"></label><label>Role<select id="sr"><option>Staff</option><option>Manager</option></select></label></div><button class="go" id="ss">Create account</button></div><div class="card" id="sl"></div></section>
+  <section class="view" id="v-staff"><div class="card" style="margin-bottom:18px"><div class="sec">Create a staff account</div><div class="grid"><label>Full name<input id="sn"></label><label>Username<input id="su" autocapitalize="none"></label><label>Password (8+ characters)<div class="pw"><input id="sp" type="password" autocomplete="new-password" placeholder="Letters, numbers, symbols"><button type="button" class="eye" data-for="sp" aria-label="Show password"><svg class="ic open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></label><label>Role<select id="sr"><option>Staff</option><option>Manager</option></select></label></div><button class="go" id="ss">Create account</button></div><div class="card" id="sl"></div></section>
 
   <section class="view on card" id="v-new">
     <div class="sec">Client</div>
@@ -173,6 +175,7 @@ async function login(){const b=$("lgo");b.disabled=true;$("err").textContent="";
  b.disabled=false;}
 $("lgo").onclick=login;$("lp").onkeydown=e=>{if(e.key==="Enter")login();};
 document.querySelector(".out").onclick=()=>logout();document.querySelector(".mout").onclick=()=>logout();
+document.querySelectorAll(".eye").forEach(b=>b.onclick=()=>{const i=$(b.dataset.for),show=i.type==="password";i.type=show?"text":"password";b.classList.toggle("on",show);b.setAttribute("aria-label",show?"Hide password":"Show password");});
 const closeMenu=()=>document.body.classList.remove("menu-open");
 $("burger").onclick=()=>document.body.classList.toggle("menu-open");$("scrim").onclick=closeMenu;
 document.querySelectorAll("nav button,.out,.inst").forEach(b=>b.addEventListener("click",closeMenu));
@@ -230,11 +233,11 @@ $("xs").onclick=async()=>{if(busy)return;busy=true;$("xs").disabled=true;
  try{await call("addExpense",{payload:{date:$("xd").value,category:$("xc").value,description:$("xe").value.trim(),amount:+$("xa").value,paidBy:$("xp").value}});toast("Expense added");$("xe").value="";$("xa").value="";loadExp();}catch(e){fail(e)}
  busy=false;$("xs").disabled=false;};
 async function loadStaff(){try{const l=await call("staff");
- $("sl").innerHTML=`<table><tr><th>Name</th><th>Username</th><th>Role</th><th></th></tr>${l.map(x=>`<tr><td>${x.name}</td><td>${x.username}</td><td>${x.role}</td><td class="r"><button class="lnk" onclick="resetPin('${x.username}')">Reset PIN</button></td></tr>`).join("")}</table>`;}catch(e){fail(e)}}
+ $("sl").innerHTML=`<table><tr><th>Name</th><th>Username</th><th>Role</th><th></th></tr>${l.map(x=>`<tr><td>${x.name}</td><td>${x.username}</td><td>${x.role}</td><td class="r"><button class="lnk" onclick="resetPin('${x.username}')">Reset password</button></td></tr>`).join("")}</table>`;}catch(e){fail(e)}}
 $("ss").onclick=async()=>{if(busy)return;busy=true;$("ss").disabled=true;
  try{await call("createStaff",{payload:{name:$("sn").value.trim(),username:$("su").value.trim(),pin:$("sp").value.trim(),role:$("sr").value}});toast("Account created");["sn","su","sp"].forEach(i=>$(i).value="");loadStaff();}catch(e){fail(e)}
  busy=false;$("ss").disabled=false;};
-async function resetPin(u){const pin=prompt("New PIN for "+u+" (4 to 6 digits)");if(!pin)return;try{await call("resetPin",{payload:{username:u,pin:pin.trim()}});toast("PIN changed");}catch(e){fail(e)}}
+async function resetPin(u){const pin=prompt("New password for "+u+" (at least 8 characters, symbols allowed)");if(!pin)return;try{await call("resetPin",{payload:{username:u,pin:pin.trim()}});toast("Password changed");}catch(e){fail(e)}}
 async function voidBk(no){const b=bookings.find(x=>x.no===no);if(!b)return;
  const reason=prompt("Why is "+no+" ("+b.name+") being voided? This cannot be undone.");if(!reason||!reason.trim())return;
  const refund=b.paid>0?confirm("Did you refund the "+money(b.paid)+" this client paid?\nOK = record the refund (income goes down).\nCancel = keep the money as income."):false;
