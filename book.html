@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a session | Lnkz Studios</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{--gold:#b8892a;--gold2:#e2bb5a;--ink:#1d1808;--mut:#665b3d;--line:#e2d9bf}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#fbf0cb,#eaf5f0 55%,#efe5f3);background-attachment:fixed;display:grid;place-items:start center;padding:22px 14px}
+.wrap{width:min(560px,100%)}
+.head{text-align:center;margin-bottom:18px}.head img{width:84px;height:84px;border-radius:20px;background:#fff;padding:6px;object-fit:contain}
+h1{margin:10px 0 4px;font:700 30px Georgia,"Times New Roman",serif}.sub{margin:0;color:var(--mut)}
+.card{background:#ffffffc8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff;border-radius:22px;padding:28px 26px;box-shadow:0 8px 30px #3a2d0a14}
+label{display:block;margin-bottom:16px;font-size:14px;font-weight:600;color:#4a4128}label i{color:#c0392b;font-style:normal;margin-left:3px}
+input,select,textarea{display:block;margin-top:7px;width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.go{display:block;width:100%;margin-top:8px;padding:15px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:17px;color:var(--ink);background:linear-gradient(135deg,var(--gold2),var(--gold));cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+.err{min-height:22px;margin:10px 0 0;color:#b4392d;font-weight:600;font-size:14px}
+.note{margin:14px 0 0;color:var(--mut);font-size:13.5px;text-align:center}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.done{text-align:center}.done h2{margin:6px 0;font:700 26px Georgia,serif}.ref{display:inline-block;margin:10px 0;padding:8px 18px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:700;letter-spacing:.5px}
+.wa{display:block;margin-top:16px;padding:15px;border-radius:12px;font-weight:700;color:#fff;background:#1c8a4e;text-decoration:none}
+@media(max-width:480px){.two{grid-template-columns:1fr}.card{padding:22px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><img src="logo.png" alt="Lnkz Studios"><h1>Book a session</h1><p class="sub">Tell us what you need and we will confirm with you on WhatsApp.</p></div>
+
+  <div class="card" id="formCard">
+    <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+    <label>Your name <i>*</i><input id="name" autocomplete="name"></label>
+    <label>Phone / WhatsApp number <i>*</i><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0241234567"></label>
+    <label>Package <i>*</i><select id="pkg"><option value="">Loading packages...</option></select></label>
+    <div class="two">
+      <label>Preferred date <i>*</i><input id="date" type="date"></label>
+      <label>Preferred time<input id="time" type="time"></label>
+    </div>
+    <label>Location and other details<textarea id="notes" rows="3" maxlength="500" placeholder="Where is the shoot? Any special requests?"></textarea></label>
+    <button class="go" id="send">Send booking request</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="note">This is a request, not a confirmed booking. We will contact you to confirm the date, time and price.</p>
+  </div>
+
+  <div class="card done" id="doneCard" style="display:none"></div>
+</div>
+
+<script>
+// Paste your Apps Script web app URL (ends in /exec) between the quotes.
+const WEB_APP_URL="PASTE_YOUR_WEB_APP_URL_HERE";
+const STUDIO_WA="233203710612";
+const $=id=>document.getElementById(id),money=n=>"GHS "+Number(n).toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const d0=new Date();$("date").min=new Date(d0.getTime()-d0.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+
+fetch(WEB_APP_URL+"?action=publicInfo").then(r=>r.json()).then(j=>{
+ $("pkg").innerHTML='<option value="">Choose a package</option>'+j.packages.map(p=>`<option>${esc(p.name)}</option>`).join("")+'<option value="Not sure">Not sure yet / something else</option>';
+ window._prices=Object.fromEntries(j.packages.map(p=>[p.name,p]));
+}).catch(()=>{$("pkg").innerHTML='<option value="Not sure">Not sure yet / something else</option>';});
+
+$("pkg").onchange=()=>{const p=(window._prices||{})[$("pkg").value];$("err").textContent="";
+ $("err").style.color="#665b3d";$("err").textContent=p?"Price: "+money(p.price)+(p.per?" per photo":""):"";};
+
+$("send").onclick=async()=>{
+ const b={action:"request",website:$("website").value,name:$("name").value,phone:$("phone").value,pkg:$("pkg").value,date:$("date").value,time:$("time").value,notes:$("notes").value};
+ $("err").style.color="#b4392d";
+ if(b.name.trim().length<2)return $("err").textContent="Please enter your name.";
+ if(b.phone.replace(/\D/g,"").length<9)return $("err").textContent="Please enter a valid phone number.";
+ if(!b.pkg)return $("err").textContent="Please choose a package.";
+ if(!b.date)return $("err").textContent="Please pick a date.";
+ $("send").disabled=true;$("send").textContent="Sending...";$("err").textContent="";
+ try{
+  const j=await(await fetch(WEB_APP_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)})).json();
+  if(j.error)throw new Error(j.error);
+  const dt=new Date(b.date+"T00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const msg=`Hi Lnkz Studios, I just sent a booking request (${j.ref}) for ${b.pkg} on ${dt}. My name is ${b.name.trim()}.`;
+  $("formCard").style.display="none";$("doneCard").style.display="block";
+  $("doneCard").innerHTML=`<h2>Request received</h2><p class="sub">Thank you, ${esc(b.name.trim())}. We will contact you on ${esc(b.phone)} to confirm.</p><div class="ref">${esc(j.ref)}</div><p class="sub">${esc(b.pkg)}<br>${esc(dt)}${b.time?" at "+esc(b.time):""}</p><a class="wa" href="https://wa.me/${STUDIO_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Message us on WhatsApp</a>`;
+ }catch(e){$("err").textContent=e.message==="Failed to fetch"?"We could not reach the server. Check your internet and try again.":e.message;}
+ $("send").disabled=false;$("send").textContent="Send booking request";};
+</script>
+</body>
+</html>
