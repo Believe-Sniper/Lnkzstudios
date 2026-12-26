@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lnkz Studios | Welcome</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{--gold:#b8892a;--gold2:#e2bb5a;--ink:#1d1808;--mut:#665b3d;--line:#e2d9bf}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#fbf0cb,#eaf5f0 55%,#efe5f3);background-attachment:fixed;padding:26px 14px 50px}
+.wrap{max-width:1000px;margin:0 auto}
+.hero{text-align:center;padding:26px 10px 10px}.hero img{width:104px;height:104px;border-radius:24px;background:#fff;padding:8px;object-fit:contain}
+h1{margin:14px 0 8px;font:700 40px Georgia,"Times New Roman",serif}.hero p{max-width:560px;margin:0 auto;color:var(--mut);font-size:17px}
+.cta{display:inline-block;margin-top:20px;padding:16px 34px;border-radius:14px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+h2{margin:38px 0 14px;text-align:center;font:700 28px Georgia,serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:#ffffffc8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff;border-radius:22px;padding:24px;box-shadow:0 8px 30px #3a2d0a14;display:flex;flex-direction:column}
+.card h3{margin:0;font:700 22px Georgia,serif}.price{margin:6px 0 2px;font:700 26px Georgia,serif;color:#8a6410}.dur{color:var(--mut);font-size:14px;font-weight:600}
+.card ul{margin:12px 0 18px;padding-left:20px;flex:1}.card li{margin:4px 0}.card .txt{flex:1;margin:12px 0 18px}
+.pick{display:block;text-align:center;padding:13px;border-radius:12px;font-weight:700;color:#fff;background:var(--ink);text-decoration:none}
+.extras{margin-top:20px;text-align:center;font-weight:600;color:#4a4128}
+.contact{margin-top:34px;text-align:center}.contact p{margin:4px 0;color:var(--mut)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.btn{padding:13px 24px;border-radius:12px;font-weight:700;color:#fff;text-decoration:none;background:#1c8a4e}.btn.alt{background:var(--ink)}
+.empty{text-align:center;color:var(--mut)}
+@media(max-width:480px){h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="logo.png" alt="Lnkz Studios">
+    <h1>Welcome to Lnkz Studios</h1>
+    <p id="welcome">Professional studio and event photography.</p>
+    <a class="cta" href="book.html">Book a session</a>
+  </div>
+  <h2>Our packages</h2>
+  <div class="grid" id="pk"><p class="empty">Loading packages...</p></div>
+  <p class="extras" id="extras"></p>
+  <div class="contact"><h2 style="margin-top:0">Get in touch</h2><p id="loc"></p><div class="btns" id="btns"></div></div>
+</div>
+<script>
+// Paste your Apps Script web app URL (ends in /exec) between the quotes.
+const WEB_APP_URL="PASTE_YOUR_WEB_APP_URL_HERE";
+const $=id=>document.getElementById(id),money=n=>"GHS "+Number(n).toLocaleString("en",{minimumFractionDigits:0,maximumFractionDigits:2});
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const waNo=n=>{let d=String(n).replace(/\D/g,"");return d[0]==="0"?"233"+d.slice(1):d;};
+const bullets=t=>{const a=String(t||"").split(";").map(x=>x.trim()).filter(Boolean);return a.length>1?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="txt">${esc(t||"")}</div>`;};
+fetch(WEB_APP_URL+"?action=publicInfo").then(r=>r.json()).then(j=>{const s=j.settings||{};
+ if(s.welcome)$("welcome").textContent=s.welcome;
+ $("pk").innerHTML=j.packages.length?j.packages.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><div class="price">${p.per?"":"GHS "}${p.per?money(p.price)+" per photo":Number(p.price).toLocaleString("en")}</div>${p.duration?`<div class="dur">${esc(p.duration)}</div>`:""}${p.desc?bullets(p.desc):'<div class="txt"></div>'}<a class="pick" href="book.html?pkg=${encodeURIComponent(p.name)}">Choose this package</a></div>`).join(""):'<p class="empty">Packages will appear here soon.</p>';
+ $("extras").textContent=s.extras||"";
+ $("loc").textContent=s.location?"Location: "+s.location:"";
+ $("btns").innerHTML=(s.phone?`<a class="btn alt" href="tel:${esc(s.phone)}">Call ${esc(s.phone)}</a>`:"")+(s.whatsapp?`<a class="btn" href="https://wa.me/${waNo(s.whatsapp)}" target="_blank" rel="noopener">WhatsApp us</a>`:"");
+}).catch(()=>{$("pk").innerHTML='<p class="empty">We could not load the packages. Please tap Book a session or contact us.</p>';});
+</script>
+</body>
+</html>
