@@ -4,41 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Book a session | Lnkz Studios</title>
-<script src="https://js.paystack.co/v1/inline.js"></script>
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
 :root{--gold:#b8892a;--gold2:#e2bb5a;--ink:#1d1808;--mut:#665b3d;--line:#e2d9bf}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#fbf0cb,#eaf5f0 55%,#efe5f3);background-attachment:fixed;display:grid;place-items:start center;padding:22px 14px}
-.wrap{width:min(560px,100%)}
+.wrap{width:min(580px,100%)}
 .head{text-align:center;margin-bottom:18px}.head img{width:84px;height:84px;border-radius:20px;background:#fff;padding:6px;object-fit:contain}
 h1{margin:10px 0 4px;font:700 30px Georgia,"Times New Roman",serif}.sub{margin:0;color:var(--mut)}
-.card{background:#ffffffc8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff;border-radius:22px;padding:28px 26px;box-shadow:0 8px 30px #3a2d0a14}
+.back{display:inline-block;margin-bottom:12px;color:#8a6410;font-weight:700;text-decoration:none}
+.card{background:#ffffffc8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff;border-radius:22px;padding:28px 26px;box-shadow:0 8px 30px #3a2d0a14;margin-bottom:16px}
 label{display:block;margin-bottom:16px;font-size:14px;font-weight:600;color:#4a4128}label i{color:#c0392b;font-style:normal;margin-left:3px}
 input,select,textarea{display:block;margin-top:7px;width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-color:var(--gold)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pkg{display:none;margin:-6px 0 16px;padding:14px 16px;border-radius:14px;background:#fff6dc;border:1px solid #ecd9a0}
+.pkg ul{margin:8px 0 0;padding-left:20px}.pkg li{margin:2px 0}
 .go{display:block;width:100%;margin-top:8px;padding:15px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:17px;color:var(--ink);background:linear-gradient(135deg,var(--gold2),var(--gold));cursor:pointer}
 .go:disabled{opacity:.6;cursor:wait}
 .err{min-height:22px;margin:10px 0 0;color:#b4392d;font-weight:600;font-size:14px}
 .note{margin:14px 0 0;color:var(--mut);font-size:13.5px;text-align:center}
+.pay{background:#eaf5ee;border:1px solid #b7d9c3;border-radius:14px;padding:14px 16px;margin-top:16px;text-align:left}
+.pay b{display:block;margin-bottom:4px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn{display:block;text-align:center;padding:13px;border-radius:12px;font-weight:700;color:#fff;text-decoration:none;background:#1c8a4e}.btn.alt{background:#1d1808}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 .done{text-align:center}.done h2{margin:6px 0;font:700 26px Georgia,serif}.ref{display:inline-block;margin:10px 0;padding:8px 18px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:700;letter-spacing:.5px}
-.wa{display:block;margin-top:16px;padding:15px;border-radius:12px;font-weight:700;color:#fff;background:#1c8a4e;text-decoration:none}
 @media(max-width:480px){.two{grid-template-columns:1fr}.card{padding:22px 16px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="head"><img src="logo1.png" alt="Lnkz Studios"><h1>Book a session</h1><p class="sub">Tell us what you need and we will confirm with you on WhatsApp.</p></div>
+  <div class="head"><img src="logo1.png" alt="Lnkz Studios"><h1>Book a session</h1><p class="sub">Tell us what you need and we will confirm with you.</p></div>
+  <a class="back" href="welcome.html">&larr; Back to packages</a>
 
   <div class="card" id="formCard">
     <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
     <label>Your name <i>*</i><input id="name" autocomplete="name"></label>
     <label>Phone / WhatsApp number <i>*</i><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0241234567"></label>
     <label>Package <i>*</i><select id="pkg"><option value="">Loading packages...</option></select></label>
-    <label id="payBox" style="display:none">How would you like to pay?<select id="pay"></select></label>
-    <label id="emailBox" style="display:none">Email address <i>*</i><input id="email" type="email" autocomplete="email" placeholder="For your payment receipt"></label>
+    <div class="pkg" id="pkgInfo"></div>
     <div class="two">
       <label>Preferred date <i>*</i><input id="date" type="date"></label>
       <label>Preferred time<input id="time" type="time"></label>
@@ -50,57 +55,46 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-co
   </div>
 
   <div class="card done" id="doneCard" style="display:none"></div>
+  <div class="card" id="payCard"><b>How to pay</b><p class="sub" id="payText" style="margin-top:6px"></p><div class="btns" id="payBtns"></div></div>
 </div>
 
 <script>
 // Paste your Apps Script web app URL (ends in /exec) between the quotes.
 const WEB_APP_URL="https://script.google.com/macros/s/AKfycbyxiaqGxWAS_PXr_SYU-a88iW55yrlGZmIIg7IUAhA9xagYRdaQ6PGV9ux_JpJsbQJ3/exec";
-const STUDIO_WA="233203710612";
 const $=id=>document.getElementById(id),money=n=>"GHS "+Number(n).toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const waNo=n=>{let d=String(n).replace(/\D/g,"");return d[0]==="0"?"233"+d.slice(1):d;};
+const bullets=t=>{const a=String(t||"").split(";").map(x=>x.trim()).filter(Boolean);return a.length>1?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:esc(t||"");};
 const d0=new Date();$("date").min=new Date(d0.getTime()-d0.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-let INFO={packages:[],depositPercent:30,paystackKey:""},B=null,REF="",PAID=0,paying=false;
-async function post(o){const j=await(await fetch(WEB_APP_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)})).json();if(j.error)throw new Error(j.error);return j;}
-const pk=()=>INFO.packages.find(p=>p.name===$("pkg").value);
+let INFO={packages:[],settings:{}},B=null,REF="";
+
+function contact(){const s=INFO.settings||{};
+ $("payText").textContent=s.paymentInfo||"Call or WhatsApp us and we will send you the payment details.";
+ $("payBtns").innerHTML=(s.phone?`<a class="btn alt" href="tel:${esc(s.phone)}">Call ${esc(s.phone)}</a>`:"")+(s.whatsapp?`<a class="btn" href="https://wa.me/${waNo(s.whatsapp)}" target="_blank" rel="noopener">WhatsApp us</a>`:"");}
+function showPkg(){const p=INFO.packages.find(x=>x.name===$("pkg").value);$("pkgInfo").style.display=p?"block":"none";
+ if(p)$("pkgInfo").innerHTML=`<b>${money(p.price)}${p.per?" per photo":""}</b>${p.duration?" · "+esc(p.duration):""}${p.desc?"<div>"+bullets(p.desc)+"</div>":""}`;}
+$("pkg").onchange=showPkg;
 
 fetch(WEB_APP_URL+"?action=publicInfo").then(r=>r.json()).then(j=>{INFO=j;
  $("pkg").innerHTML='<option value="">Choose a package</option>'+j.packages.map(p=>`<option>${esc(p.name)}</option>`).join("")+'<option value="Not sure">Not sure yet / something else</option>';
-}).catch(()=>{$("pkg").innerHTML='<option value="Not sure">Not sure yet / something else</option>';});
-
-function refreshPay(){const p=pk(),ok=INFO.paystackKey&&p&&!p.per;$("payBox").style.display=ok?"block":"none";$("emailBox").style.display="none";
- $("pay").innerHTML=ok?`<option value="none">I will pay later</option><option value="deposit">Pay a ${INFO.depositPercent}% deposit now (${money(Math.ceil(p.price*INFO.depositPercent/100))})</option><option value="full">Pay in full now (${money(p.price)})</option>`:'<option value="none">I will pay later</option>';}
-$("pay").onchange=()=>{$("emailBox").style.display=$("pay").value==="none"?"none":"block";};
-$("pkg").onchange=()=>{const p=pk();$("err").style.color="#665b3d";$("err").textContent=p?"Price: "+money(p.price)+(p.per?" per photo":""):"";refreshPay();};
-
-function showDone(state,msg){
- const dt=new Date(B.date+"T00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
- const wm=`Hi Lnkz Studios, I just sent a booking request (${REF}) for ${B.pkg} on ${dt}.${PAID?" I paid "+money(PAID)+" online.":""} My name is ${B.name.trim()}.`;
- let head="Request received",line=`Thank you, ${esc(B.name.trim())}. We will contact you on ${esc(B.phone)} to confirm.`,btn="";
- if(state==="checking"){head="Confirming your payment...";line="Please wait a moment. Do not close this page.";}
- else if(state===true){head="Payment received";line=`We received ${money(PAID)}. We will contact you on ${esc(B.phone)} to confirm your session.`;}
- else if(B.pay!=="none"&&!PAID){line+=`<br><b>Your payment is not complete yet.</b>${msg?"<br>"+esc(msg):""}`;btn='<button class="go" id="again" style="margin-top:14px">Pay now</button>';}
- $("formCard").style.display="none";$("doneCard").style.display="block";
- $("doneCard").innerHTML=`<h2>${head}</h2><p class="sub">${line}</p><div class="ref">${esc(REF)}</div><p class="sub">${esc(B.pkg)}<br>${esc(dt)}${B.time?" at "+esc(B.time):""}</p>${btn}<a class="wa" href="https://wa.me/${STUDIO_WA}?text=${encodeURIComponent(wm)}" target="_blank" rel="noopener">Message us on WhatsApp</a>`;
- if($("again"))$("again").onclick=startPay;}
-async function startPay(){paying=false;
- try{const r=await post({action:"payref",ref:REF});
-  PaystackPop.setup({key:INFO.paystackKey,email:B.email.trim(),amount:r.amount,currency:"GHS",ref:r.payRef,
-   callback:function(){paying=true;verify(r.payRef);},onClose:function(){if(!paying)showDone(false);}}).openIframe();
- }catch(e){showDone(false,e.message);}}
-async function verify(payRef){showDone("checking");
- try{const v=await post({action:"confirmpay",ref:REF,payRef});PAID=v.paid;showDone(true);}catch(e){showDone(false,e.message);}}
+ const want=new URLSearchParams(location.search).get("pkg");if(want&&j.packages.some(p=>p.name===want)){$("pkg").value=want;showPkg();}
+ contact();
+}).catch(()=>{$("pkg").innerHTML='<option value="Not sure">Not sure yet / something else</option>';contact();});
 
 $("send").onclick=async()=>{
- const b={action:"request",website:$("website").value,name:$("name").value,phone:$("phone").value,pkg:$("pkg").value,date:$("date").value,time:$("time").value,notes:$("notes").value,pay:$("pay").value||"none",email:$("email").value};
- $("err").style.color="#b4392d";
+ const b={action:"request",website:$("website").value,name:$("name").value,phone:$("phone").value,pkg:$("pkg").value,date:$("date").value,time:$("time").value,notes:$("notes").value};
  if(b.name.trim().length<2)return $("err").textContent="Please enter your name.";
  if(b.phone.replace(/\D/g,"").length<9)return $("err").textContent="Please enter a valid phone number.";
  if(!b.pkg)return $("err").textContent="Please choose a package.";
  if(!b.date)return $("err").textContent="Please pick a date.";
- if(b.pay!=="none"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email.trim()))return $("err").textContent="Please enter a valid email address to pay online.";
  $("send").disabled=true;$("send").textContent="Sending...";$("err").textContent="";
- try{const j=await post(b);B=b;REF=j.ref;PAID=0;
-  if(b.pay!=="none"&&j.expected>0)startPay();else{B.pay="none";showDone(false);}
+ try{const j=await(await fetch(WEB_APP_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)})).json();
+  if(j.error)throw new Error(j.error);B=b;REF=j.ref;
+  const dt=new Date(b.date+"T00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const msg=`Hi Lnkz Studios, I just sent a booking request (${REF}) for ${b.pkg} on ${dt}. My name is ${b.name.trim()}.`;
+  $("formCard").style.display="none";$("doneCard").style.display="block";
+  $("doneCard").innerHTML=`<h2>Request received</h2><p class="sub">Thank you, ${esc(b.name.trim())}. We will contact you on ${esc(b.phone)} to confirm.</p><div class="ref">${esc(REF)}</div><p class="sub">${esc(b.pkg)}<br>${esc(dt)}${b.time?" at "+esc(b.time):""}</p><a class="btn" style="margin-top:14px" href="https://wa.me/${waNo((INFO.settings||{}).whatsapp||"0203710612")}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Message us on WhatsApp</a>`;
+  window.scrollTo({top:0,behavior:"smooth"});
  }catch(e){$("err").textContent=e.message==="Failed to fetch"?"We could not reach the server. Check your internet and try again.":e.message;}
  $("send").disabled=false;$("send").textContent="Send booking request";};
 </script>
