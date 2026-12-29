@@ -171,7 +171,7 @@ nav button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:
 
 <script>
 // Paste your Apps Script web app URL (ends in /exec) between the quotes.
-const WEB_APP_URL="https://script.google.com/macros/s/AKfycbya93SCCo8uvshRs4HhjcM3xx1cBTdPERqQHotI156QWN3nKeDFYJEtKvOp_nvYZ0J2/exec";
+const WEB_APP_URL="https://script.google.com/macros/s/AKfycbyxiaqGxWAS_PXr_SYU-a88iW55yrlGZmIIg7IUAhA9xagYRdaQ6PGV9ux_JpJsbQJ3/exec";
 const $=id=>document.getElementById(id),iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),money=n=>"GHS "+Number(n).toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});
 let PACKAGES=[],bookings=[],status="Paid",editing=null,token="",busy=false;
 const todayISO=iso(new Date());
