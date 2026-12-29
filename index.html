@@ -82,22 +82,35 @@ th{font-size:13px;color:var(--mut);font-weight:700}td.r,th.r{text-align:right}
 }
 @media(prefers-reduced-motion:reduce){aside{transition:none}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+.pkginfo{padding:14px 16px;border-radius:14px;background:#fff6dc;border:1px solid #ecd9a0;font-size:14.5px}.pkginfo ul{margin:8px 0 0;padding-left:20px}
+.sum div{color:#fff;border:0;position:relative;overflow:hidden;box-shadow:0 8px 20px #0000002e}
+.sum div:nth-child(1){background:#0f8a6d}.sum div:nth-child(2){background:#e9a825;color:#2a1d00}.sum div:nth-child(3){background:#2f8fb8}.sum div:nth-child(4){background:#6c3a7a}.sum div:nth-child(5){background:#d9730d}.sum div:nth-child(6){background:#c0392b}
+.sum span{color:inherit;opacity:.92}
+.sum svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:54px;height:54px;opacity:.28;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card{border-top:5px solid var(--gold)}.sec{border-left:5px solid var(--gold);padding-left:10px}th{background:#fff3cf}
+nav button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1d1808}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.go.sm{display:inline-block;margin:0;padding:12px 22px;font-size:15px}.go.alt{background:#fff;border:1px solid var(--line)}.go.red{background:#b4392d;color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);margin:0}.row small{display:block;color:var(--mut);font-weight:400}
+.swc{appearance:none;-webkit-appearance:none;width:46px;height:26px;padding:0;margin:0;border:0;border-radius:99px;background:#c9c2ab;position:relative;cursor:pointer;flex:none}
+.swc::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.swc:checked{background:#1c8a4e}.swc:checked::after{left:23px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div id="login"><div class="card"><img src="logo1.png" alt="" style="width:84px;height:84px;margin-bottom:6px"><h1 style="font-size:28px">Lnkz Studios</h1><p class="sub">Staff login</p><div class="grid" style="grid-template-columns:1fr"><label>Username<input id="lu" autocomplete="username"></label><label>Password<div class="pw"><input id="lp" type="password" autocomplete="current-password"><button type="button" class="eye" data-for="lp" aria-label="Show password"><svg class="ic open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></label></div><div class="err" id="err" role="alert"></div><button class="go" id="lgo">Log in</button></div></div>
+<div id="login"><div class="card"><img src="logo.png" alt="" style="width:84px;height:84px;margin-bottom:6px"><h1 style="font-size:28px" id="lbn">Lnkz Studios</h1><p class="sub">Staff login</p><div class="grid" style="grid-template-columns:1fr"><label>Username<input id="lu" autocomplete="username"></label><label>Password<div class="pw"><input id="lp" type="password" autocomplete="current-password"><button type="button" class="eye" data-for="lp" aria-label="Show password"><svg class="ic open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></label></div><div class="err" id="err" role="alert"></div><button class="go" id="lgo">Log in</button></div></div>
 <aside>
-  <div class="brand"><img class="mark" src="logo1.png" alt="Lnkz Studios"><div><b>Lnkz Studios</b><small class="role">Staff</small></div></div>
+  <div class="brand"><img class="mark" src="logo.png" alt="Lnkz Studios"><div><b id="bn">Lnkz Studios</b><small class="role">Staff</small></div></div>
   <nav>
-    <button data-v="over" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Overview</span></button>
-    <button data-v="exp" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span>Expenses</span></button>
-    <button data-v="pkg" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><path d="M7 7h.01"/></svg><span>Packages</span></button>
-    <button data-v="staff" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Staff</span></button>
-    <button data-v="set" class="sup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Settings</span></button>
-    <button data-v="new" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg><span>New booking</span></button>
-    <button data-v="edit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit booking</span></button>
-    <button data-v="daily"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Daily bookings</span></button>
-    <button data-v="req"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg><span>Requests</span></button>
+    <button data-v="over" data-f="f_overview" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Overview</span></button>
+    <button data-v="exp" data-f="f_expenses" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span>Expenses</span></button>
+    <button data-v="pkg" data-f="f_packages" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><path d="M7 7h.01"/></svg><span>Packages</span></button>
+    <button data-v="staff" data-f="f_staff" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Staff</span></button>
+    <button data-v="set" class="sup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Control</span></button>
+    <button data-v="new" data-f="f_new" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg><span>New booking</span></button>
+    <button data-v="edit" data-f="f_edit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit booking</span></button>
+    <button data-v="daily" data-f="f_daily"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Daily bookings</span></button>
+    <button data-v="req" data-f="f_requests"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg><span>Requests</span></button>
   </nav>
   <div class="who"><div class="av" id="av">?</div><div><b id="who">Staff</b><br><small class="role">Staff</small></div></div>
   <button class="inst" id="inst" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Install app</button>
@@ -114,7 +127,7 @@ th{font-size:13px;color:var(--mut);font-weight:700}td.r,th.r{text-align:right}
   <section class="view" id="v-exp"><div class="card" style="margin-bottom:18px"><div class="sec">Add an expense</div><div class="grid"><label>Date<input id="xd" type="date"></label><label>Category<select id="xc"></select></label><label>Description<input id="xe" placeholder="e.g. Memory cards"></label><label>Amount (GHS) <i>*</i><input id="xa" type="number" min="0" step="0.01"></label><label>Paid by<select id="xp"></select></label></div><button class="go" id="xs">Add expense</button></div><div class="card" id="xl"></div></section>
   <section class="view card" id="v-req"><div id="reqList"></div></section>
   <section class="view" id="v-pkg"><div class="card" style="margin-bottom:22px"><div class="sec" id="pkTitle">Add a package</div><div class="grid"><label>Package name <i>*</i><input id="pn" placeholder="e.g. Graduation shoot"></label><label>Price (GHS) <i>*</i><input id="pp" type="number" min="0" step="0.01"></label><label>Priced per photo?<select id="pq"><option value="No">No, fixed price</option><option value="Yes">Yes, price x number of photos</option></select></label><label>Duration<input id="pdu" placeholder="e.g. 60 minutes"></label><label class="span">What it includes<textarea id="pd" rows="3" placeholder="Separate items with a semicolon, e.g. 2 outfits; 8 softcopies; High end retouch"></textarea></label></div><button class="go" id="ps">Save package</button><p style="text-align:center;margin:12px 0 0"><button class="lnk" id="pc" style="display:none">Cancel editing</button></p></div><div class="card" id="pl"></div></section>
-  <section class="view" id="v-set"><div class="card"><div class="sec">Contact details and client text</div><div class="grid"><label>Studio phone<input id="cfPhone"></label><label>WhatsApp number<input id="cfWa"></label><label>Location<input id="cfLoc"></label><label>Extras line (add-ons and prices)<input id="cfExt"></label><label class="span">Welcome message on the client page<textarea id="cfWel" rows="3"></textarea></label><label class="span">How clients pay (shown after they book)<textarea id="cfPay" rows="3" placeholder="e.g. Pay by Mobile Money to 0XX XXX XXXX (Lnkz Studios), then send proof to our WhatsApp."></textarea></label></div><button class="go" id="cfSave">Save settings</button></div></section>
+  <section class="view" id="v-set"><div id="ctl"></div></section>
   <section class="view" id="v-staff"><div class="card" style="margin-bottom:18px"><div class="sec">Create a staff account</div><div class="grid"><label>Full name<input id="sn"></label><label>Username<input id="su" autocapitalize="none"></label><label>Password (8+ characters)<div class="pw"><input id="sp" type="password" autocomplete="new-password" placeholder="Letters, numbers, symbols"><button type="button" class="eye" data-for="sp" aria-label="Show password"><svg class="ic open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></label><label>Role<select id="sr"><option>Staff</option><option>Manager</option></select></label></div><button class="go" id="ss">Create account</button></div><div class="card" id="sl"></div></section>
 
   <section class="view on card" id="v-new">
@@ -126,6 +139,7 @@ th{font-size:13px;color:var(--mut);font-weight:700}td.r,th.r{text-align:right}
     <div class="sec">Booking</div>
     <div class="grid">
       <label>Package <i>*</i><select id="pkg"></select></label>
+      <div class="span pkginfo" id="pkgNote" style="display:none"></div>
       <label id="customBox" style="display:none">Package name <i>*</i><input id="cname" placeholder="e.g. Graduation shoot"></label>
       <label id="qtyBox" style="display:none">Number of photos<input id="qty" type="number" min="1" value="1"></label>
       <label>Booking date<input id="date" type="date"></label>
@@ -157,24 +171,34 @@ th{font-size:13px;color:var(--mut);font-weight:700}td.r,th.r{text-align:right}
 
 <script>
 // Paste your Apps Script web app URL (ends in /exec) between the quotes.
-const WEB_APP_URL="https://script.google.com/macros/s/AKfycbyxiaqGxWAS_PXr_SYU-a88iW55yrlGZmIIg7IUAhA9xagYRdaQ6PGV9ux_JpJsbQJ3/exec";
+const WEB_APP_URL="https://script.google.com/macros/s/AKfycbya93SCCo8uvshRs4HhjcM3xx1cBTdPERqQHotI156QWN3nKeDFYJEtKvOp_nvYZ0J2/exec";
 const $=id=>document.getElementById(id),iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),money=n=>"GHS "+Number(n).toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});
 let PACKAGES=[],bookings=[],status="Paid",editing=null,token="",busy=false;
 const todayISO=iso(new Date());
 
+let CFG={},ci=0;
+const ICN=['<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>','<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>','<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>','<svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2Z"/><path d="M9 8h6M9 12h6"/></svg>','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>','<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>'];
+const bullets=t=>{const a=String(t||"").split(";").map(x=>x.trim()).filter(Boolean);return a.length>1?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:(t?`<div>${esc(t)}</div>`:"");};
+function lighten(h,f){const n=parseInt(h.slice(1),16),m=c=>Math.round(c+(255-c)*f).toString(16).padStart(2,"0");return "#"+m(n>>16)+m(n>>8&255)+m(n&255);}
+function applyBrand(){const c=/^#[0-9a-f]{6}$/i.test(CFG.brandColor||"")?CFG.brandColor:"#b8892a",n=CFG.businessName||"Lnkz Studios";
+ document.documentElement.style.setProperty("--gold",c);document.documentElement.style.setProperty("--gold2",lighten(c,.35));
+ $("bn").textContent=n;$("lbn").textContent=n;document.title=n;}
+function applyConfig(role){applyBrand();const sup=role==="Super Admin";
+ document.querySelectorAll("nav button[data-f]").forEach(b=>{b.style.display=(sup||CFG[b.dataset.f]==="1")?"":"none";});}
 async function call(action,data,useToken){
  const u=new URL(WEB_APP_URL);u.searchParams.set("action",action);
  if(useToken!==false)u.searchParams.set("token",token);
  for(const k in(data||{}))u.searchParams.set(k,typeof data[k]==="object"?JSON.stringify(data[k]):data[k]);
  const j=await(await fetch(u)).json();
+ if(j.error==="maintenance"){logout("The system is under maintenance. Please try again later.");throw new Error("auth");}
  if(j.error==="auth"){logout("Your session expired. Please log in again.");throw new Error("auth");}
  if(j.error)throw new Error(j.error);return j;}
 function logout(msg){document.body.classList.remove("isM","isS");token="";bookings=[];editing=null;$("login").style.display="grid";$("err").textContent=msg||"";}
 async function login(){const b=$("lgo");b.disabled=true;$("err").textContent="";
  try{const r=await call("login",{username:$("lu").value.trim(),pin:$("lp").value.trim()},false);
-  token=r.token;const ROLE=r.role||"Staff";const mg=ROLE==="Manager"||ROLE==="Super Admin";document.body.classList.toggle("isM",mg);document.body.classList.toggle("isS",ROLE==="Super Admin");$("sr").innerHTML=(ROLE==="Super Admin"?["Staff","Manager","Super Admin"]:["Staff"]).map(x=>`<option>${x}</option>`).join("");document.querySelectorAll(".role").forEach(x=>x.textContent=ROLE);$("who").textContent=r.name;$("av").textContent=r.name[0].toUpperCase();
+  token=r.token;const ROLE=r.role||"Staff";const mg=ROLE==="Manager"||ROLE==="Super Admin";document.body.classList.toggle("isM",mg);document.body.classList.toggle("isS",ROLE==="Super Admin");$("sr").innerHTML=(ROLE==="Super Admin"?["Staff","Manager","Super Admin"]:["Staff"]).map(x=>`<option>${x}</option>`).join("");CFG=r.config||CFG;applyConfig(ROLE);document.querySelectorAll(".role").forEach(x=>x.textContent=ROLE);$("who").textContent=r.name;$("av").textContent=r.name[0].toUpperCase();
   PACKAGES=await call("packages");bookings=await call("bookings");
-  buildPkgs();$("login").style.display="none";$("lp").value="";show(mg?"over":"new");
+  buildPkgs();$("login").style.display="none";$("lp").value="";{const first=[...document.querySelectorAll("nav button")].find(b=>getComputedStyle(b).display!=="none");show(first?first.dataset.v:"new");};
  }catch(e){if(e.message!=="auth")$("err").textContent=e.message==="Failed to fetch"?"Can't reach the server. Check your internet and the web app URL.":e.message;}
  b.disabled=false;}
 $("lgo").onclick=login;$("lp").onkeydown=e=>{if(e.key==="Enter")login();};
@@ -185,10 +209,11 @@ $("burger").onclick=()=>document.body.classList.toggle("menu-open");$("scrim").o
 document.querySelectorAll("nav button,.out,.inst").forEach(b=>b.addEventListener("click",closeMenu));
 
 $("today").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+fetch(WEB_APP_URL+"?action=publicInfo").then(r=>r.json()).then(j=>{CFG=Object.assign(CFG,j.settings||{});applyBrand();}).catch(()=>{});
 $("date").value=todayISO;
 function buildPkgs(){$("pkg").innerHTML=PACKAGES.map((p,i)=>`<option value="${i}">${p.name} (${money(p.price)}${p.per?" per photo":""})</option>`).join("")+'<option value="custom">Other (type my own)</option>';calc();}
 
-const titles={set:["Settings","Contact details and text shown to clients."],req:["Booking requests","Clients who asked for a session through your link."],pkg:["Packages","Set what each package is called and what it costs."],over:["Overview","How the business is doing right now."],exp:["Expenses","Record what the business spends."],staff:["Staff","Create accounts and see who is on the team."],new:["New booking","Record a client who has just booked."],edit:["Edit booking","Find a booking and update its details or payment."],daily:["Daily bookings","Everything booked today and what has been paid."]};
+const titles={set:["Control","Switch features on and off, set the rules and review activity."],req:["Booking requests","Clients who asked for a session through your link."],pkg:["Packages","Set what each package is called and what it costs."],over:["Overview","How the business is doing right now."],exp:["Expenses","Record what the business spends."],staff:["Staff","Create accounts and see who is on the team."],new:["New booking","Record a client who has just booked."],edit:["Edit booking","Find a booking and update its details or payment."],daily:["Daily bookings","Everything booked today and what has been paid."]};
 function show(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
  $("title").textContent=v==="new"&&editing!==null?"Edit booking":titles[v][0];$("sub").textContent=titles[v][1];
@@ -197,6 +222,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.v
 
 function calc(){const custom=$("pkg").value==="custom",p=custom?{per:false}:PACKAGES[$("pkg").value];
  if(!custom&&!p)return 0;
+ const has=!custom&&(p.desc||p.duration);$("pkgNote").style.display=has?"block":"none";$("pkgNote").innerHTML=has?`<b>What it includes</b>${p.duration?" · "+esc(p.duration):""}${bullets(p.desc)}`:"";
  $("customBox").style.display=custom?"grid":"none";$("amount").readOnly=!custom;$("qtyBox").style.display=p.per?"grid":"none";
  let a;if(custom)a=+$("amount").value||0;else{a=p.per?p.price*Math.max(1,+$("qty").value||1):p.price;$("amount").value=a.toFixed(2);}
  $("paidBox").style.display=status==="Partial"?"grid":"none";return a;}
@@ -243,11 +269,25 @@ async function setRole(u){const r=prompt("New role for "+u+": Staff, Manager or 
  try{await call("staffAdmin",{payload:{op:"role",username:u,role:r.trim()}});toast("Role updated. It applies the next time they log in.");loadStaff();}catch(e){fail(e)}}
 async function rmStaff(u){if(!confirm("Remove "+u+"? They will no longer be able to log in."))return;
  try{await call("staffAdmin",{payload:{op:"remove",username:u}});toast("Account removed");loadStaff();}catch(e){fail(e)}}
-const CF={cfPhone:"phone",cfWa:"whatsapp",cfLoc:"location",cfExt:"extras",cfWel:"welcome",cfPay:"paymentInfo"};
-async function loadSet(){try{const t=await call("getSettings");for(const i in CF)$(i).value=t[CF[i]]||"";}catch(e){fail(e)}}
-$("cfSave").onclick=async()=>{if(busy)return;busy=true;$("cfSave").disabled=true;const p={};for(const i in CF)p[CF[i]]=$(i).value.trim();
- try{await call("saveSettings",{payload:p});toast("Settings saved");}catch(e){fail(e)}busy=false;$("cfSave").disabled=false;};
-async function loadOver(){try{const o=await call("overview"),c=(n,v)=>`<div><b>${v}</b><span>${n}</span></div>`;
+const TG=[
+ ["Staff screens",[["f_new","New booking","Staff can record new bookings."],["f_edit","Edit booking","Staff can find and correct bookings."],["f_daily","Daily bookings","Staff can see today's list and print receipts."],["f_requests","Booking requests","Staff can see and act on client requests."]]],
+ ["Manager features",[["f_overview","Overview","Daily, weekly and monthly summary."],["f_expenses","Expenses","Adding and reviewing expenses."],["f_packages","Packages","Editing packages, prices and descriptions."],["f_staff","Staff accounts","Creating accounts and resetting passwords."],["f_void","Void bookings","Cancelling a booking with a reason."]]]];
+const sw=(k,l,d,on)=>`<label class="row"><span><b>${l}</b><small>${d}</small></span><input class="swc" type="checkbox" data-k="${k}"${on?" checked":""}></label>`;
+async function loadSet(){try{const c=await call("getSettings"),a=await call("activity"),s=c.settings,st=c.stats;
+ const stat=(n,v)=>`<div><b>${v}</b><span>${n}</span></div>`,fld=(k,l,t)=>`<label>${l}<input data-k="${k}" ${t||""} value="${esc(s[k])}"></label>`,area=(k,l,n)=>`<label>${l}<textarea data-k="${k}" rows="${n}">${esc(s[k])}</textarea></label>`;
+ $("ctl").innerHTML=`<div class="sum">${stat("Staff accounts",st.staff)}${stat("Managers and admins",st.admins)}${stat("Bookings recorded",st.bookings)}${stat("Requests waiting",st.requests)}</div>
+ <div class="bar"><button class="go sm" id="ctSave">Save settings</button><button class="go sm alt" id="ctDiscard">Discard changes</button><button class="go sm red" id="ctOut">Sign everyone else out</button></div>
+ <div class="two"><div class="card"><div class="sec">Business</div>${fld("businessName","Business name")}<label>Brand colour<input data-k="brandColor" type="color" value="${esc(s.brandColor)}" style="height:48px;padding:4px"></label>${fld("phone","Phone")}${fld("whatsapp","WhatsApp number")}${fld("location","Location")}${fld("extras","Extras line (add-ons and prices)")}${area("welcome","Welcome message on the client page",3)}${area("paymentInfo","Payment details shown after a client books",3)}</div>
+ <div><div class="card" style="margin-bottom:18px"><div class="sec">System</div>${sw("maintenance","Maintenance mode","Only the Super Admin can sign in while this is on.",s.maintenance==="1")}${fld("sessionHours","Stay signed in for (hours, 1 to 6)",'type="number" min="1" max="6"')}${fld("editDays","Staff edit window (days, 0 = no limit)",'type="number" min="0" max="365"')}</div>
+ ${TG.map(g=>`<div class="card" style="margin-bottom:18px"><div class="sec">${g[0]}</div>${g[1].map(t=>sw(t[0],t[1],t[2],s[t[0]]==="1")).join("")}</div>`).join("")}</div></div>
+ <div class="card" style="margin-top:18px"><div class="sec">Activity log</div>${a.length?`<table><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr>${a.map(x=>`<tr><td>${esc(x.when)}</td><td>${esc(x.who)}</td><td><b>${esc(x.what)}</b></td><td>${esc(x.details)}</td></tr>`).join("")}</table>`:'<div class="empty">No activity yet.</div>'}</div>`;
+ $("ctSave").onclick=saveCtl;$("ctDiscard").onclick=loadSet;$("ctOut").onclick=signOutAll;}catch(e){fail(e)}}
+async function saveCtl(){if(busy)return;busy=true;$("ctSave").disabled=true;const p={};
+ document.querySelectorAll("#ctl [data-k]").forEach(i=>{p[i.dataset.k]=i.type==="checkbox"?(i.checked?"1":"0"):i.value;});
+ try{await call("saveSettings",{payload:p});CFG=(await call("getSettings")).settings;applyConfig("Super Admin");toast("Settings saved");loadSet();}catch(e){fail(e)}
+ busy=false;}
+async function signOutAll(){if(!confirm("Sign out everyone else? They will need to log in again."))return;try{await call("signOutAll");toast("Everyone else has been signed out");loadSet();}catch(e){fail(e)}}
+async function loadOver(){try{ci=0;const o=await call("overview"),c=(n,v)=>`<div><b>${v}</b><span>${n}</span>${ICN[ci++%6]}</div>`;
  $("ovSum").innerHTML=c("Collected today",money(o.income.day))+c("Collected this week",money(o.income.week))+c("Collected this month",money(o.income.month))+c("Spent this month",money(o.expenses.month))+c("Net this month",money(o.income.month-o.expenses.month))+c("Still owed by clients",money(o.owed));
  const k=Object.keys(o.byStaff);$("ovStaff").innerHTML=k.length?`<table><tr><th>Staff</th><th class="r">Bookings</th></tr>${k.map(n=>`<tr><td>${n}</td><td class="r">${o.byStaff[n]}</td></tr>`).join("")}</table>`:'<div class="empty">No bookings this month yet.</div>';}catch(e){fail(e)}}
 const XC=["Equipment & Gear","Studio Rent","Transport","Marketing & Ads","Utilities","Editing Software/Subscriptions","Staff/Assistant Pay","Miscellaneous"],XP=["Cash","Mobile Money","Bank Transfer","Card"];
@@ -281,21 +321,22 @@ async function delPkg(i){const p=PACKAGES[i];if(!confirm("Remove "+p.name+"? Pas
 const rrow=(x,l,v,y,W)=>{x.textAlign="left";x.font="500 22px system-ui,sans-serif";x.fillStyle="#6b6246";x.fillText(l,60,y);x.textAlign="right";x.font="700 24px system-ui,sans-serif";x.fillStyle="#1a1608";x.fillText(v,W-60,y);};
 const dash=(x,y,W)=>{x.setLineDash([8,8]);x.strokeStyle="#cdbf95";x.lineWidth=2;x.beginPath();x.moveTo(60,y);x.lineTo(W-60,y);x.stroke();x.setLineDash([]);};
 async function makeReceipt(b){
- const logo=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src="logo.png";}),W=800,c=document.createElement("canvas");c.width=W;c.height=1120;const x=c.getContext("2d");
- x.fillStyle="#fff";x.fillRect(0,0,W,1120);x.fillStyle="#1d1808";x.fillRect(0,0,W,210);
+ const logo=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src="logo.png";}),W=800,c=document.createElement("canvas");c.width=W;const pk=PACKAGES.find(p=>p.name===b.pkg),inc=pk&&pk.desc?pk.desc.split(";").map(t=>t.trim()).filter(Boolean).slice(0,8):[],H=1120+inc.length*34+(pk&&pk.duration?34:0);c.height=H;const x=c.getContext("2d");
+ x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#1d1808";x.fillRect(0,0,W,210);
  x.fillStyle="#fff";x.beginPath();x.roundRect(W/2-52,22,104,104,22);x.fill();x.drawImage(logo,W/2-46,28,92,92);
- x.textAlign="center";x.fillStyle="#fff";x.font="700 34px Georgia,serif";x.fillText("LNKZ STUDIOS",W/2,170);x.fillStyle="#e2bb5a";x.font="600 20px system-ui,sans-serif";x.fillText("Payment Receipt",W/2,198);
+ x.textAlign="center";x.fillStyle="#fff";x.font="700 34px Georgia,serif";x.fillText((CFG.businessName||"Lnkz Studios").toUpperCase(),W/2,170);x.fillStyle="#e2bb5a";x.font="600 20px system-ui,sans-serif";x.fillText("Payment Receipt",W/2,198);
  const d=new Date(b.date+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});let y=280;
  [["Receipt No.",b.no],["Date",d],["Client",b.name],["Phone",b.phone],["Payment method",b.method]].forEach(q=>{rrow(x,q[0],q[1],y,W);y+=54;});
  y+=6;dash(x,y,W);y+=48;x.fillStyle="#6b6246";x.font="700 18px system-ui,sans-serif";x.textAlign="left";x.fillText("PACKAGE",60,y);x.textAlign="center";x.fillText("QTY",560,y);x.textAlign="right";x.fillText("AMOUNT",W-60,y);
  y+=48;x.fillStyle="#1a1608";x.font="600 23px system-ui,sans-serif";x.textAlign="left";let t=b.pkg;while(x.measureText(t).width>400&&t.length>3)t=t.slice(0,-2);if(t!==b.pkg)t+="...";x.fillText(t,60,y);
  x.textAlign="center";x.fillText(String(b.qty),560,y);x.textAlign="right";x.fillText(money(b.amount),W-60,y);
+ x.textAlign="left";x.fillStyle="#6b6246";x.font="500 19px system-ui,sans-serif";if(pk&&pk.duration){y+=34;x.fillText("Duration: "+pk.duration,60,y);}inc.forEach(t=>{y+=34;x.fillText("\u2022 "+t,60,y);});x.fillStyle="#1a1608";
  y+=40;dash(x,y,W);y+=56;rrow(x,"Total",money(b.amount),y,W);y+=54;rrow(x,"Amount paid",money(b.paid),y,W);y+=54;
  const bal=b.amount-b.paid;rrow(x,"Balance due",money(bal),y,W);if(bal>0){x.fillStyle="#b4392d";x.font="700 24px system-ui,sans-serif";x.textAlign="right";x.fillText(money(bal),W-60,y);}
  y+=70;const col={Paid:"#1c8a4e",Partial:"#b97a0a",Pending:"#b4392d"}[b.status]||"#555";x.fillStyle=col;x.beginPath();x.roundRect(W/2-100,y-34,200,56,28);x.fill();
  x.fillStyle="#fff";x.textAlign="center";x.font="700 24px system-ui,sans-serif";x.fillText(b.status.toUpperCase(),W/2,y+4);
- y+=100;x.fillStyle="#1a1608";x.font="italic 22px Georgia,serif";x.fillText("Thank you for choosing Lnkz Studios.",W/2,y);
- y+=44;x.fillStyle="#6b6246";x.font="500 20px system-ui,sans-serif";x.fillText("Phone: 0542193229   |   WhatsApp: 0203710612",W/2,y);
+ y+=100;x.fillStyle="#1a1608";x.font="italic 22px Georgia,serif";x.fillText("Thank you for choosing "+(CFG.businessName||"Lnkz Studios")+".",W/2,y);
+ y+=44;x.fillStyle="#6b6246";x.font="500 20px system-ui,sans-serif";x.fillText("Phone: "+(CFG.phone||"")+"   |   WhatsApp: "+(CFG.whatsapp||""),W/2,y);
  return c;}
 async function saveCopy(no,blob){
  const data=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(blob);});
@@ -306,7 +347,7 @@ async function openReceipt(no){const b=bookings.find(z=>z.no===no);if(!b)return;
  $("rcpt").classList.add("on");$("rtitle").textContent=b.name+" · "+no;$("rbody").innerHTML='<p class="sub">Preparing the receipt...</p>';
  try{const c=await makeReceipt(b),blob=await new Promise(ok=>c.toBlob(ok,"image/png")),file=new File([blob],"Receipt-"+no+".png",{type:"image/png"}),url=URL.createObjectURL(blob);
   let ph=b.phone.replace(/\D/g,"");if(ph[0]==="0")ph="233"+ph.slice(1);
-  const msg=`Hi ${b.name}, here is your Lnkz Studios receipt (${no}).\nTotal ${money(b.amount)} | Paid ${money(b.paid)} | Balance ${money(b.amount-b.paid)}.\nThank you for choosing Lnkz Studios!`;
+  const msg=`Hi ${b.name}, here is your ${CFG.businessName||"Lnkz Studios"} receipt (${no}).\nTotal ${money(b.amount)} | Paid ${money(b.paid)} | Balance ${money(b.amount-b.paid)}.\nThank you for choosing ${CFG.businessName||"Lnkz Studios"}!`;
   $("rbody").innerHTML=`<img src="${url}" alt="Receipt" style="width:100%;border-radius:12px;border:2px solid var(--line)"><button class="wa" id="rwa" style="width:100%;font:inherit;font-weight:700;cursor:pointer">Send on WhatsApp</button><p style="margin:14px 0 0"><a class="lnk" href="${url}" download="Receipt-${no}.png">Download image</a></p>`;
   $("rwa").onclick=async()=>{if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:msg});}catch(e){}}
    else{window.open("https://wa.me/"+ph+"?text="+encodeURIComponent(msg+"\n(Receipt image attached separately.)"),"_blank");}};
