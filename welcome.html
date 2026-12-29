@@ -3,56 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lnkz Studios | Welcome</title>
+<title>Welcome</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
-:root{--gold:#b8892a;--gold2:#e2bb5a;--ink:#1d1808;--mut:#665b3d;--line:#e2d9bf}
+:root{--gold:#b8892a;--gold2:#e2bb5a;--ink:#1d1808;--mut:#665b3d}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#fbf0cb,#eaf5f0 55%,#efe5f3);background-attachment:fixed;padding:26px 14px 50px}
-.wrap{max-width:1000px;margin:0 auto}
-.hero{text-align:center;padding:26px 10px 10px}.hero img{width:104px;height:104px;border-radius:24px;background:#fff;padding:8px;object-fit:contain}
-h1{margin:14px 0 8px;font:700 40px Georgia,"Times New Roman",serif}.hero p{max-width:560px;margin:0 auto;color:var(--mut);font-size:17px}
-.cta{display:inline-block;margin-top:20px;padding:16px 34px;border-radius:14px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;background:linear-gradient(135deg,var(--gold2),var(--gold))}
-h2{margin:38px 0 14px;text-align:center;font:700 28px Georgia,serif}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{background:#ffffffc8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff;border-radius:22px;padding:24px;box-shadow:0 8px 30px #3a2d0a14;display:flex;flex-direction:column}
-.card h3{margin:0;font:700 22px Georgia,serif}.price{margin:6px 0 2px;font:700 26px Georgia,serif;color:#8a6410}.dur{color:var(--mut);font-size:14px;font-weight:600}
-.card ul{margin:12px 0 18px;padding-left:20px;flex:1}.card li{margin:4px 0}.card .txt{flex:1;margin:12px 0 18px}
-.pick{display:block;text-align:center;padding:13px;border-radius:12px;font-weight:700;color:#fff;background:var(--ink);text-decoration:none}
-.extras{margin-top:20px;text-align:center;font-weight:600;color:#4a4128}
-.contact{margin-top:34px;text-align:center}.contact p{margin:4px 0;color:var(--mut)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
-.btn{padding:13px 24px;border-radius:12px;font-weight:700;color:#fff;text-decoration:none;background:#1c8a4e}.btn.alt{background:var(--ink)}
+body{margin:0;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#fbf0cb,#eaf5f0 55%,#efe5f3);background-attachment:fixed}
+.hero{background:var(--ink);color:#fff;text-align:center;padding:44px 16px 78px;border-bottom:6px solid var(--gold)}
+.hero img{width:108px;height:108px;border-radius:26px;background:#fff;padding:8px;object-fit:contain;box-shadow:0 0 0 5px var(--gold)}
+.hero h1{margin:16px 0 8px;font:700 44px Georgia,"Times New Roman",serif}.hero p{max-width:600px;margin:0 auto;color:#efe5c8;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.cta{display:inline-block;padding:16px 32px;border-radius:14px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.cta.alt{background:#1c8a4e;color:#fff}
+.wrap{max-width:1040px;margin:-44px auto 0;padding:0 14px 56px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.step{display:flex;gap:14px;align-items:center;padding:20px;border-radius:20px;color:#fff;box-shadow:0 10px 26px #0003}
+.step svg{width:42px;height:42px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step b{display:block;font-size:17px}.step span{font-size:14px;opacity:.95}
+h2{margin:40px 0 16px;text-align:center;font:700 30px Georgia,serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.pk{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px #3a2d0a22;display:flex;flex-direction:column}
+.pk header{padding:20px 22px;background:var(--pc);color:var(--pt)}
+.pk h3{margin:0;font:700 22px Georgia,serif}.pk .price{margin-top:4px;font:700 30px Georgia,serif}.pk .dur{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:99px;background:#ffffff38;font-size:13px;font-weight:700}
+.pk .body{padding:18px 22px 22px;flex:1;display:flex;flex-direction:column}
+.pk ul{list-style:none;margin:0 0 18px;padding:0;flex:1}.pk li{position:relative;margin:7px 0;padding-left:28px}
+.pk li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--pc)}
+.pk li::after{content:"";position:absolute;left:6px;top:8px;width:5px;height:9px;border:solid var(--pt);border-width:0 2px 2px 0;transform:rotate(40deg) scale(.8);transform-origin:center}
+.pk .txt{flex:1;margin-bottom:18px;color:var(--mut)}
+.pick{display:block;text-align:center;padding:14px;border-radius:12px;font-weight:700;color:var(--pt);background:var(--pc);text-decoration:none}
+.extras{margin:26px auto 0;max-width:640px;text-align:center;padding:14px 18px;border-radius:16px;background:#fff6dc;border:2px dashed var(--gold);font-weight:700}
+.contact{margin-top:44px;padding:34px 20px;border-radius:26px;text-align:center;background:var(--ink);color:#fff}
+.contact h2{margin:0 0 6px;color:#fff}.contact p{margin:4px 0;color:#efe5c8}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:700;color:#fff;text-decoration:none;background:#1c8a4e}.btn.alt{background:var(--gold);color:var(--ink)}
 .empty{text-align:center;color:var(--mut)}
-@media(max-width:480px){h1{font-size:32px}}
+@media(max-width:480px){.hero h1{font-size:34px}}
 </style>
 </head>
 <body>
+<div class="hero">
+  <img src="logo1.png" alt="Logo">
+  <h1 id="bn">Welcome</h1>
+  <p id="welcome">Professional studio and event photography.</p>
+  <div class="btns"><a class="cta" href="book.html">Book a session</a><a class="cta alt" id="waTop" href="#" target="_blank" rel="noopener" style="display:none">WhatsApp us</a></div>
+</div>
 <div class="wrap">
-  <div class="hero">
-    <img src="logo1.png" alt="Lnkz Studios">
-    <h1>Welcome to Lnkz Studios</h1>
-    <p id="welcome">Professional studio and event photography.</p>
-    <a class="cta" href="book.html">Book a session</a>
+  <div class="steps">
+    <div class="step" style="background:#0f8a6d"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg><div><b>1. Choose a package</b><span>Pick what suits you.</span></div></div>
+    <div class="step" style="background:#6c3a7a"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><div><b>2. Send your request</b><span>Tell us the date you prefer.</span></div></div>
+    <div class="step" style="background:#d9730d"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><div><b>3. Pay to secure it</b><span>We confirm once you pay.</span></div></div>
   </div>
   <h2>Our packages</h2>
   <div class="grid" id="pk"><p class="empty">Loading packages...</p></div>
-  <p class="extras" id="extras"></p>
-  <div class="contact"><h2 style="margin-top:0">Get in touch</h2><p id="loc"></p><div class="btns" id="btns"></div></div>
+  <div class="extras" id="extras" style="display:none"></div>
+  <div class="contact"><h2>Get in touch</h2><p id="loc"></p><div class="btns" id="cb"></div></div>
 </div>
 <script>
 // Paste your Apps Script web app URL (ends in /exec) between the quotes.
-const WEB_APP_URL="https://script.google.com/macros/s/AKfycbyxiaqGxWAS_PXr_SYU-a88iW55yrlGZmIIg7IUAhA9xagYRdaQ6PGV9ux_JpJsbQJ3/exec";
-const $=id=>document.getElementById(id),money=n=>"GHS "+Number(n).toLocaleString("en",{minimumFractionDigits:0,maximumFractionDigits:2});
+const WEB_APP_URL="https://script.google.com/macros/s/AKfycbya93SCCo8uvshRs4HhjcM3xx1cBTdPERqQHotI156QWN3nKeDFYJEtKvOp_nvYZ0J2/exec";
+const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const waNo=n=>{let d=String(n).replace(/\D/g,"");return d[0]==="0"?"233"+d.slice(1):d;};
 const bullets=t=>{const a=String(t||"").split(";").map(x=>x.trim()).filter(Boolean);return a.length>1?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="txt">${esc(t||"")}</div>`;};
+const lighten=(h,f)=>{const n=parseInt(h.slice(1),16),m=c=>Math.round(c+(255-c)*f).toString(16).padStart(2,"0");return "#"+m(n>>16)+m(n>>8&255)+m(n&255);};
+const PAL=[["#0f8a6d","#fff"],["#e9a825","#2a1d00"],["#6c3a7a","#fff"],["#2f8fb8","#fff"],["#d9730d","#fff"],["#c0392b","#fff"]];
 fetch(WEB_APP_URL+"?action=publicInfo").then(r=>r.json()).then(j=>{const s=j.settings||{};
+ if(/^#[0-9a-f]{6}$/i.test(s.brandColor||"")){document.documentElement.style.setProperty("--gold",s.brandColor);document.documentElement.style.setProperty("--gold2",lighten(s.brandColor,.35));}
+ const name=s.businessName||"Lnkz Studios";$("bn").textContent="Welcome to "+name;document.title=name+" | Welcome";
  if(s.welcome)$("welcome").textContent=s.welcome;
- $("pk").innerHTML=j.packages.length?j.packages.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><div class="price">${p.per?"":"GHS "}${p.per?money(p.price)+" per photo":Number(p.price).toLocaleString("en")}</div>${p.duration?`<div class="dur">${esc(p.duration)}</div>`:""}${p.desc?bullets(p.desc):'<div class="txt"></div>'}<a class="pick" href="book.html?pkg=${encodeURIComponent(p.name)}">Choose this package</a></div>`).join(""):'<p class="empty">Packages will appear here soon.</p>';
- $("extras").textContent=s.extras||"";
+ $("pk").innerHTML=j.packages.length?j.packages.map((p,i)=>{const c=PAL[i%PAL.length];
+  return `<div class="pk" style="--pc:${c[0]};--pt:${c[1]}"><header><h3>${esc(p.name)}</h3><div class="price">GHS ${Number(p.price).toLocaleString("en")}${p.per?" <small style='font-size:15px'>per photo</small>":""}</div>${p.duration?`<span class="dur">${esc(p.duration)}</span>`:""}</header><div class="body">${p.desc?bullets(p.desc):'<div class="txt"></div>'}<a class="pick" href="book.html?pkg=${encodeURIComponent(p.name)}">Choose this package</a></div></div>`;}).join(""):'<p class="empty">Packages will appear here soon.</p>';
+ if(s.extras){$("extras").style.display="block";$("extras").textContent=s.extras;}
  $("loc").textContent=s.location?"Location: "+s.location:"";
- $("btns").innerHTML=(s.phone?`<a class="btn alt" href="tel:${esc(s.phone)}">Call ${esc(s.phone)}</a>`:"")+(s.whatsapp?`<a class="btn" href="https://wa.me/${waNo(s.whatsapp)}" target="_blank" rel="noopener">WhatsApp us</a>`:"");
+ const w=s.whatsapp?"https://wa.me/"+waNo(s.whatsapp):"";if(w){$("waTop").href=w;$("waTop").style.display="inline-block";}
+ $("cb").innerHTML=(s.phone?`<a class="btn alt" href="tel:${esc(s.phone)}">Call ${esc(s.phone)}</a>`:"")+(w?`<a class="btn" href="${w}" target="_blank" rel="noopener">WhatsApp us</a>`:"");
 }).catch(()=>{$("pk").innerHTML='<p class="empty">We could not load the packages. Please tap Book a session or contact us.</p>';});
 </script>
 </body>
