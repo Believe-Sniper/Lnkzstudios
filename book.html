@@ -66,7 +66,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #e2bb5a66;border-color
 
 <script>
 // Paste your Apps Script web app URL (ends in /exec) between the quotes.
-const WEB_APP_URL="https://script.google.com/macros/s/AKfycbya93SCCo8uvshRs4HhjcM3xx1cBTdPERqQHotI156QWN3nKeDFYJEtKvOp_nvYZ0J2/exec";
+const WEB_APP_URL="https://script.google.com/macros/s/AKfycbyxiaqGxWAS_PXr_SYU-a88iW55yrlGZmIIg7IUAhA9xagYRdaQ6PGV9ux_JpJsbQJ3/exec";
 const $=id=>document.getElementById(id),money=n=>"GHS "+Number(n).toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const waNo=n=>{let d=String(n).replace(/\D/g,"");return d[0]==="0"?"233"+d.slice(1):d;};
