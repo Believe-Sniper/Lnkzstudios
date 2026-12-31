@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<script>if(top!==self){document.documentElement.style.display="none";top.location=self.location;}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lnkz Studios</title>
 <meta name="theme-color" content="#1d1808">
@@ -98,9 +100,9 @@ nav button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:
 </style>
 </head>
 <body>
-<div id="login"><div class="card"><img src="logo.png" alt="" style="width:84px;height:84px;margin-bottom:6px"><h1 style="font-size:28px" id="lbn">Lnkz Studios</h1><p class="sub">Staff login</p><div class="grid" style="grid-template-columns:1fr"><label>Username<input id="lu" autocomplete="username"></label><label>Password<div class="pw"><input id="lp" type="password" autocomplete="current-password"><button type="button" class="eye" data-for="lp" aria-label="Show password"><svg class="ic open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></label></div><div class="err" id="err" role="alert"></div><button class="go" id="lgo">Log in</button></div></div>
+<div id="login"><div class="card"><img src="logo1.png" alt="" style="width:84px;height:84px;margin-bottom:6px"><h1 style="font-size:28px" id="lbn">Lnkz Studios</h1><p class="sub">Staff login</p><div class="grid" style="grid-template-columns:1fr"><label>Username<input id="lu" autocomplete="username"></label><label>Password<div class="pw"><input id="lp" type="password" autocomplete="current-password"><button type="button" class="eye" data-for="lp" aria-label="Show password"><svg class="ic open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></label></div><div class="err" id="err" role="alert"></div><button class="go" id="lgo">Log in</button></div></div>
 <aside>
-  <div class="brand"><img class="mark" src="logo.png" alt="Lnkz Studios"><div><b id="bn">Lnkz Studios</b><small class="role">Staff</small></div></div>
+  <div class="brand"><img class="mark" src="logo1.png" alt="Lnkz Studios"><div><b id="bn">Lnkz Studios</b><small class="role">Staff</small></div></div>
   <nav>
     <button data-v="over" data-f="f_overview" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Overview</span></button>
     <button data-v="exp" data-f="f_expenses" class="mgr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span>Expenses</span></button>
@@ -171,7 +173,7 @@ nav button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:
 
 <script>
 // Paste your Apps Script web app URL (ends in /exec) between the quotes.
-const WEB_APP_URL="https://script.google.com/macros/s/AKfycbyxiaqGxWAS_PXr_SYU-a88iW55yrlGZmIIg7IUAhA9xagYRdaQ6PGV9ux_JpJsbQJ3/exec";
+const WEB_APP_URL="PASTE_YOUR_WEB_APP_URL_HERE";
 const $=id=>document.getElementById(id),iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),money=n=>"GHS "+Number(n).toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});
 let PACKAGES=[],bookings=[],status="Paid",editing=null,token="",busy=false;
 const todayISO=iso(new Date());
@@ -186,10 +188,8 @@ function applyBrand(){const c=/^#[0-9a-f]{6}$/i.test(CFG.brandColor||"")?CFG.bra
 function applyConfig(role){applyBrand();const sup=role==="Super Admin";
  document.querySelectorAll("nav button[data-f]").forEach(b=>{b.style.display=(sup||CFG[b.dataset.f]==="1")?"":"none";});}
 async function call(action,data,useToken){
- const u=new URL(WEB_APP_URL);u.searchParams.set("action",action);
- if(useToken!==false)u.searchParams.set("token",token);
- for(const k in(data||{}))u.searchParams.set(k,typeof data[k]==="object"?JSON.stringify(data[k]):data[k]);
- const j=await(await fetch(u)).json();
+ const body=Object.assign({action},data||{});if(useToken!==false)body.token=token;
+ const j=await(await fetch(WEB_APP_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})).json();
  if(j.error==="maintenance"){logout("The system is under maintenance. Please try again later.");throw new Error("auth");}
  if(j.error==="auth"){logout("Your session expired. Please log in again.");throw new Error("auth");}
  if(j.error)throw new Error(j.error);return j;}
@@ -211,7 +211,7 @@ document.querySelectorAll("nav button,.out,.inst").forEach(b=>b.addEventListener
 $("today").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 fetch(WEB_APP_URL+"?action=publicInfo").then(r=>r.json()).then(j=>{CFG=Object.assign(CFG,j.settings||{});applyBrand();}).catch(()=>{});
 $("date").value=todayISO;
-function buildPkgs(){$("pkg").innerHTML=PACKAGES.map((p,i)=>`<option value="${i}">${p.name} (${money(p.price)}${p.per?" per photo":""})</option>`).join("")+'<option value="custom">Other (type my own)</option>';calc();}
+function buildPkgs(){$("pkg").innerHTML=PACKAGES.map((p,i)=>`<option value="${i}">${esc(p.name)} (${money(p.price)}${p.per?" per photo":""})</option>`).join("")+'<option value="custom">Other (type my own)</option>';calc();}
 
 const titles={set:["Control","Switch features on and off, set the rules and review activity."],req:["Booking requests","Clients who asked for a session through your link."],pkg:["Packages","Set what each package is called and what it costs."],over:["Overview","How the business is doing right now."],exp:["Expenses","Record what the business spends."],staff:["Staff","Create accounts and see who is on the team."],new:["New booking","Record a client who has just booked."],edit:["Edit booking","Find a booking and update its details or payment."],daily:["Daily bookings","Everything booked today and what has been paid."]};
 function show(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
@@ -278,7 +278,7 @@ async function loadSet(){try{const c=await call("getSettings"),a=await call("act
  $("ctl").innerHTML=`<div class="sum">${stat("Staff accounts",st.staff)}${stat("Managers and admins",st.admins)}${stat("Bookings recorded",st.bookings)}${stat("Requests waiting",st.requests)}</div>
  <div class="bar"><button class="go sm" id="ctSave">Save settings</button><button class="go sm alt" id="ctDiscard">Discard changes</button><button class="go sm red" id="ctOut">Sign everyone else out</button></div>
  <div class="two"><div class="card"><div class="sec">Business</div>${fld("businessName","Business name")}<label>Brand colour<input data-k="brandColor" type="color" value="${esc(s.brandColor)}" style="height:48px;padding:4px"></label>${fld("phone","Phone")}${fld("whatsapp","WhatsApp number")}${fld("location","Location")}${fld("extras","Extras line (add-ons and prices)")}${area("welcome","Welcome message on the client page",3)}${area("paymentInfo","Payment details shown after a client books",3)}</div>
- <div><div class="card" style="margin-bottom:18px"><div class="sec">System</div>${sw("maintenance","Maintenance mode","Only the Super Admin can sign in while this is on.",s.maintenance==="1")}${fld("sessionHours","Stay signed in for (hours, 1 to 6)",'type="number" min="1" max="6"')}${fld("editDays","Staff edit window (days, 0 = no limit)",'type="number" min="0" max="365"')}</div>
+ <div><div class="card" style="margin-bottom:18px"><div class="sec">System</div>${sw("maintenance","Maintenance mode","Only the Super Admin can sign in while this is on.",s.maintenance==="1")}${fld("sessionHours","Stay signed in for (hours, 1 to 6)",'type="number" min="1" max="6"')}${fld("editDays","Staff edit window (days, 0 = no limit)",'type="number" min="0" max="365"')}${fld("staffViewDays","Staff can see bookings from the last (days, 0 = all)",'type="number" min="0" max="365"')}</div>
  ${TG.map(g=>`<div class="card" style="margin-bottom:18px"><div class="sec">${g[0]}</div>${g[1].map(t=>sw(t[0],t[1],t[2],s[t[0]]==="1")).join("")}</div>`).join("")}</div></div>
  <div class="card" style="margin-top:18px"><div class="sec">Activity log</div>${a.length?`<table><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr>${a.map(x=>`<tr><td>${esc(x.when)}</td><td>${esc(x.who)}</td><td><b>${esc(x.what)}</b></td><td>${esc(x.details)}</td></tr>`).join("")}</table>`:'<div class="empty">No activity yet.</div>'}</div>`;
  $("ctSave").onclick=saveCtl;$("ctDiscard").onclick=loadSet;$("ctOut").onclick=signOutAll;}catch(e){fail(e)}}
@@ -289,16 +289,16 @@ async function saveCtl(){if(busy)return;busy=true;$("ctSave").disabled=true;cons
 async function signOutAll(){if(!confirm("Sign out everyone else? They will need to log in again."))return;try{await call("signOutAll");toast("Everyone else has been signed out");loadSet();}catch(e){fail(e)}}
 async function loadOver(){try{ci=0;const o=await call("overview"),c=(n,v)=>`<div><b>${v}</b><span>${n}</span>${ICN[ci++%6]}</div>`;
  $("ovSum").innerHTML=c("Collected today",money(o.income.day))+c("Collected this week",money(o.income.week))+c("Collected this month",money(o.income.month))+c("Spent this month",money(o.expenses.month))+c("Net this month",money(o.income.month-o.expenses.month))+c("Still owed by clients",money(o.owed));
- const k=Object.keys(o.byStaff);$("ovStaff").innerHTML=k.length?`<table><tr><th>Staff</th><th class="r">Bookings</th></tr>${k.map(n=>`<tr><td>${n}</td><td class="r">${o.byStaff[n]}</td></tr>`).join("")}</table>`:'<div class="empty">No bookings this month yet.</div>';}catch(e){fail(e)}}
+ const k=Object.keys(o.byStaff);$("ovStaff").innerHTML=k.length?`<table><tr><th>Staff</th><th class="r">Bookings</th></tr>${k.map(n=>`<tr><td>${esc(n)}</td><td class="r">${o.byStaff[n]}</td></tr>`).join("")}</table>`:'<div class="empty">No bookings this month yet.</div>';}catch(e){fail(e)}}
 const XC=["Equipment & Gear","Studio Rent","Transport","Marketing & Ads","Utilities","Editing Software/Subscriptions","Staff/Assistant Pay","Miscellaneous"],XP=["Cash","Mobile Money","Bank Transfer","Card"];
 $("xc").innerHTML=XC.map(x=>`<option>${x}</option>`).join("");$("xp").innerHTML=XP.map(x=>`<option>${x}</option>`).join("");$("xd").value=todayISO;
 async function loadExp(){try{const l=await call("expenses"),t=l.reduce((a,x)=>a+x.amount,0);
- $("xl").innerHTML=l.length?`<table><tr><th>Date</th><th>Category</th><th>Description</th><th class="r">Amount</th><th>Recorded by</th></tr>${l.map(x=>`<tr><td>${x.date}</td><td>${x.category}</td><td>${x.description}</td><td class="r">${money(x.amount)}</td><td>${x.by}</td></tr>`).join("")}</table><p class="sub" style="margin:12px 0 0">Total shown: <b>${money(t)}</b></p>`:'<div class="empty">No expenses recorded yet.</div>';}catch(e){fail(e)}}
+ $("xl").innerHTML=l.length?`<table><tr><th>Date</th><th>Category</th><th>Description</th><th class="r">Amount</th><th>Recorded by</th></tr>${l.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td class="r">${money(x.amount)}</td><td>${esc(x.by)}</td></tr>`).join("")}</table><p class="sub" style="margin:12px 0 0">Total shown: <b>${money(t)}</b></p>`:'<div class="empty">No expenses recorded yet.</div>';}catch(e){fail(e)}}
 $("xs").onclick=async()=>{if(busy)return;busy=true;$("xs").disabled=true;
  try{await call("addExpense",{payload:{date:$("xd").value,category:$("xc").value,description:$("xe").value.trim(),amount:+$("xa").value,paidBy:$("xp").value}});toast("Expense added");$("xe").value="";$("xa").value="";loadExp();}catch(e){fail(e)}
  busy=false;$("xs").disabled=false;};
 async function loadStaff(){try{const l=await call("staff");
- $("sl").innerHTML=`<table><tr><th>Name</th><th>Username</th><th>Role</th><th></th></tr>${l.map(x=>`<tr><td>${x.name}</td><td>${x.username}</td><td>${x.role}</td><td class="r"><button class="lnk" onclick="resetPin('${x.username}')">Reset password</button>${document.body.classList.contains("isS")?` · <button class="lnk" onclick="setRole('${x.username}')">Role</button> · <button class="lnk" onclick="rmStaff('${x.username}')">Remove</button>`:""}</td></tr>`).join("")}</table>`;}catch(e){fail(e)}}
+ $("sl").innerHTML=`<table><tr><th>Name</th><th>Username</th><th>Role</th><th></th></tr>${l.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.username)}</td><td>${esc(x.role)}</td><td class="r"><button class="lnk" onclick="resetPin('${x.username}')">Reset password</button>${document.body.classList.contains("isS")?` · <button class="lnk" onclick="setRole('${x.username}')">Role</button> · <button class="lnk" onclick="rmStaff('${x.username}')">Remove</button>`:""}</td></tr>`).join("")}</table>`;}catch(e){fail(e)}}
 $("ss").onclick=async()=>{if(busy)return;busy=true;$("ss").disabled=true;
  try{await call("createStaff",{payload:{name:$("sn").value.trim(),username:$("su").value.trim(),pin:$("sp").value.trim(),role:$("sr").value}});toast("Account created");["sn","su","sp"].forEach(i=>$(i).value="");loadStaff();}catch(e){fail(e)}
  busy=false;$("ss").disabled=false;};
@@ -310,7 +310,7 @@ async function voidBk(no){const b=bookings.find(x=>x.no===no);if(!b)return;
 let pkRow=null;
 function pkReset(){pkRow=null;$("pn").value="";$("pp").value="";$("pq").value="No";$("pdu").value="";$("pd").value="";$("pkTitle").textContent="Add a package";$("pc").style.display="none";}
 async function loadPkg(){try{PACKAGES=await call("packages");buildPkgs();
- $("pl").innerHTML=PACKAGES.length?`<table><tr><th>Package</th><th class="r">Price</th><th>Pricing</th><th></th></tr>${PACKAGES.map((p,i)=>`<tr><td>${p.name}</td><td class="r">${money(p.price)}</td><td>${p.per?"Per photo":"Fixed"}${p.duration?" · "+esc(p.duration):""}</td><td class="r"><button class="lnk" onclick="editPkg(${i})">Edit</button> · <button class="lnk" onclick="delPkg(${i})">Remove</button></td></tr>`).join("")}</table>`:'<div class="empty">No packages yet. Add one above.</div>';}catch(e){fail(e)}}
+ $("pl").innerHTML=PACKAGES.length?`<table><tr><th>Package</th><th class="r">Price</th><th>Pricing</th><th></th></tr>${PACKAGES.map((p,i)=>`<tr><td>${esc(p.name)}</td><td class="r">${money(p.price)}</td><td>${p.per?"Per photo":"Fixed"}${p.duration?" · "+esc(p.duration):""}</td><td class="r"><button class="lnk" onclick="editPkg(${i})">Edit</button> · <button class="lnk" onclick="delPkg(${i})">Remove</button></td></tr>`).join("")}</table>`:'<div class="empty">No packages yet. Add one above.</div>';}catch(e){fail(e)}}
 function editPkg(i){const p=PACKAGES[i];pkRow=p.row;$("pn").value=p.name;$("pp").value=p.price;$("pq").value=p.per?"Yes":"No";$("pdu").value=p.duration||"";$("pd").value=p.desc||"";$("pkTitle").textContent="Edit package";$("pc").style.display="inline";window.scrollTo({top:0,behavior:"smooth"});}
 $("pc").onclick=pkReset;
 $("ps").onclick=async()=>{if(busy)return;busy=true;$("ps").disabled=true;
@@ -340,7 +340,7 @@ async function makeReceipt(b){
  return c;}
 async function saveCopy(no,blob){
  const data=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(blob);});
- const j=await(await fetch(WEB_APP_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({token,no,image:data})})).json();
+ const j=await(await fetch(WEB_APP_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"storeReceipt",token,no,image:data})})).json();
  if(j.error==="auth"){logout("Your session expired. Please log in again.");throw new Error("auth");}
  if(j.error)throw new Error(j.error);return j.url;}
 async function openReceipt(no){const b=bookings.find(z=>z.no===no);if(!b)return;
